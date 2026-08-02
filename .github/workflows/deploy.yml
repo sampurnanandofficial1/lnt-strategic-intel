@@ -1,0 +1,40 @@
+name: Deploy L&T Strategic Intelligence Platform
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Write service account key
+        run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/sa.json
+
+      - name: Ensure hosting site exists
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
+        run: |
+          firebase hosting:sites:create lnt-strategic-intel --project lntcmmb-intelligence1 || echo "Site already exists, continuing."
+
+      - name: Apply hosting target
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
+        run: |
+          firebase target:apply hosting lnt-strategic-intel lnt-strategic-intel --project lntcmmb-intelligence1
+
+      - name: Deploy to Firebase Hosting
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
+        run: |
+          firebase deploy --only hosting:lnt-strategic-intel --project lntcmmb-intelligence1 --non-interactive
+
+      - name: Deployment complete
+        run: |
+          echo "✅ Deployed: https://lnt-strategic-intel.web.app"
