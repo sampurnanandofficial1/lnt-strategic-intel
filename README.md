@@ -14,8 +14,8 @@ Standalone platform — **separate from, and does not modify, the existing L&T C
 
 | Field | Value |
 |---|---|
-| User ID | `ltcmmb` |
-| Password | `Komatsu@26` |
+| User ID | `lntstrategy` |
+| Password | `Lnt@2026` |
 | Session | 30 days |
 
 ## Setup required (one-time)
