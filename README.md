@@ -1,26 +1,32 @@
 # L&T Strategic Intelligence Platform
 
-A standalone intelligence platform for L&T's Central Strategy Department.
+Group-wide strategic intelligence and alerting for L&T's Central Strategy Department.
 
 **Live:** https://lnt-strategic-intel.web.app
 
 ## Modules
 
-| Module | What it does |
+| Tab | Contents |
 |---|---|
-| **Executive Overview** | Group KPIs, Lakshya 2031 update, storyboard navigation, recent alerts |
-| **L&T Group & ICs** | Full Independent Company organogram (source: FY25-26 Integrated Annual Report, p.18–19); click any IC for its profile |
-| **Sector Intelligence** | Deep-dive sector profile (currently: Construction & Mining Machinery); other sectors marked "Verification Required" pending dedicated research rather than filled with placeholder data |
-| **News & Document Intel** | Paste any article/report/press release → Claude AI classifies affected ICs/sectors, news type, severity, sentiment, SWOT category, and recommended action |
-| **Strategic Alerts** | Live, filterable feed of every classified document |
-| **SWOT Evolution** | Strength/Weakness/Opportunity/Threat view built automatically from ingested alerts, plus an alert-volume trend chart |
-| **Search Everything** | Client-side search across ICs, sectors, and alerts |
-| **AI Copilot** | Chat interface answering questions using only the platform's own org data + ingested alerts — states explicitly when it doesn't have the information rather than guessing |
-| **Source Verification** | Sourcing methodology and full source log |
+| **Executive Overview** | Group KPIs (order inflow, order book, revenue, PAT, EPS, RONW, gearing, cash flow), domestic vs international mix, storyboard, latest alerts |
+| **Group Financials** | Segment-wise revenue & PBIT table with growth and margin, four charts (segment revenue, segment PBIT, order book mix, order inflow mix), standalone Note 40 table, segment commentary |
+| **Independent Companies** | Full organogram; click any of the 23 ICs for a profile with its parent segment's revenue, PBIT, margin, order inflow and commentary |
+| **Strategy & Lakshya** | Lakshya 2026 final scorecard (SO-I to SO-V), Lakshya 2031 objectives and enablers, CY2026 macro outlook |
+| **Sector Intelligence** | CMM deep dive — structure, scope, business environment, achievements, initiatives, outlook, leadership position, Others segment chart |
+| **Risk Register** | Ten principal risks with descriptions and mitigations |
+| **ESG & Capitals** | Six-capital Value Creation Model inputs, carbon/water neutrality targets, emissions intensity, LTIFR |
+| **Document Intelligence** | Upload newspaper PDFs, article images or pasted text → Claude classifies affected ICs, segments, sectors, news type, severity, sentiment, SWOT quadrant, business impact and recommended action |
+| **Strategic Alerts** | Live Firestore feed filterable by severity, IC/segment/sector and news type |
+| **SWOT Evolution** | SWOT quadrants built automatically from ingested alerts, plus volume trend |
+| **Search** | Across ICs, segments, sectors, risks and alerts |
+| **AI Copilot** | Answers strictly from platform data; states when something is not in context |
+| **Sources** | Sourcing policy and primary source log |
 
-## What's deliberately not built yet
+## Data provenance
 
-Per a "never fabricate, never guess" policy: **Competitor Intelligence** (live market cap/EBITDA feeds), the **NSE/BSE corporate calendar**, and sector profiles beyond CMM all require either a paid financial data API or dedicated primary research per item — they are not stubbed with invented numbers. Tell me which one to build next and what data source (if any) to connect, and I'll extract and wire it in the same way CMM was built.
+Every pre-loaded figure comes from L&T's public **Integrated Annual Report 2025-26** with the printed page number cited inline (68 citation links across the platform), each linking to [investors.larsentoubro.com](https://investors.larsentoubro.com/Annual-Reports-Archives.aspx).
+
+Not included, deliberately: live competitor financials, market-share estimates and NSE/BSE corporate calendars require paid data feeds that are not connected. They are omitted rather than estimated.
 
 ## Access
 
@@ -30,22 +36,16 @@ Per a "never fabricate, never guess" policy: **Competitor Intelligence** (live m
 | Password | `Lnt@2026` |
 | Session | 30 days |
 
-## Setup (one-time)
+Open **Document Intelligence → Configure AI** and paste an Anthropic API key (stored only in your browser) to enable classification and the Copilot.
 
-1. Repo secret `FIREBASE_SERVICE_ACCOUNT` is already configured under Settings → Secrets and variables → Actions.
-2. Push to `main` or run the **Deploy** workflow manually from the Actions tab.
-3. In the app, open **News & Document Intel** → **Configure AI** and paste an Anthropic API key (stored only in your browser) to enable classification and the Copilot.
+## Files
+
+- `index.html` — shell and markup
+- `styles.css` — design system
+- `data.js` — all Annual Report extracts (single source of truth)
+- `app.js` — rendering, interactions, Claude API, Firestore
+- `login.html` — auth
 
 ## Architecture
 
-- Static HTML/CSS/JS, no build step.
-- **Firebase project:** `lntcmmb-intelligence1` · **Hosting site:** `lnt-strategic-intel`.
-- **Firestore collection:** `intel_alerts`.
-- Deploys via GitHub Actions (`.github/workflows/deploy.yml`).
-
-## Data provenance
-
-All FY2025-26 figures pre-loaded into Executive Overview / L&T Group / Sector Intelligence are sourced from L&T's Integrated Annual Report 2025-26 (public, [investors.larsentoubro.com](https://investors.larsentoubro.com/Annual-Reports-Archives.aspx)), with page numbers cited inline. AI-generated alerts should be verified before circulating.
-
----
-<sub>IIM Lucknow MBA Internship · L&T Group Central Strategy Department · Internal use only</sub>
+Static HTML/CSS/JS, no build step. Firebase Hosting site `lnt-strategic-intel`; Firestore collection `intel_alerts`. Deploys via GitHub Actions on push to `main`.
