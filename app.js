@@ -170,46 +170,135 @@ function findIC(name){
   return found;
 }
 
-function openICProfile(name){
+function icProfileHTML(name){
   var ic = findIC(name);
-  if(!ic) return;
+  if(!ic) return "<p>Profile not found.</p>";
   var seg = null;
   for(var i=0;i<SEGMENTS.length;i++){ if(SEGMENTS[i].n===ic.seg) seg = SEGMENTS[i]; }
-  var note = null;
-  for(var j=0;j<SEGMENT_NOTES.length;j++){ if(SEGMENT_NOTES[j].n===ic.seg) note = SEGMENT_NOTES[j]; }
+  var prof = IC_PROFILES[name];
 
   var html = '<div class="icp-head"><div><div class="icp-name">'+esc(ic.n)+'</div>'+
     '<div class="icp-sub">'+(ic.h?"Head: <strong>"+esc(ic.h)+"</strong> \u00b7 ":"")+"Reported under <strong>"+esc(ic.seg)+"</strong> segment "+cite("p.18-19")+'</div></div></div>';
 
-  if(ic.sub) html += '<div class="icp-note">'+esc(ic.sub)+'</div>';
+  if(prof && prof.overview) html += '<div class="pat-body" style="margin:10px 0 14px;font-size:12px">'+esc(prof.overview)+'</div>';
+  else if(ic.sub) html += '<div class="icp-note">'+esc(ic.sub)+'</div>';
+
+  if(prof && prof.leadership){
+    html += '<div class="org-ic hl" style="cursor:default;margin-bottom:14px"><div class="org-ic-name">'+esc(prof.leadership.n)+'</div>'+
+      '<div class="org-ic-head">'+esc(prof.leadership.r)+'</div>'+
+      '<div class="org-ic-sub">'+esc(prof.leadership.d)+' '+cite(prof.leadership.p)+'</div></div>';
+  }
+
+  if(prof && prof.kpis && prof.kpis.length){
+    html += '<div class="up-label" style="margin-bottom:8px">IC-Level Tracking Metrics</div><div class="g3" style="margin-bottom:14px">'+
+      prof.kpis.map(function(k){
+        return '<div class="mini-kpi"><div class="mk-val" style="font-size:13.5px">'+esc(k.v)+'</div><div class="mk-k">'+esc(k.k)+'</div><div class="mk-d">'+cite(k.p)+'</div></div>';
+      }).join("")+'</div>';
+  }
 
   if(seg){
-    html += '<div class="g4" style="margin:14px 0">'+
+    html += '<div class="up-label" style="margin-bottom:8px">Parent Segment Financials \u2014 '+esc(ic.seg)+'</div>';
+    html += '<div class="g4" style="margin-bottom:6px">'+
       '<div class="mini-kpi"><div class="mk-val">\u20b9'+fmt(seg.rev26)+'<span class="mk-u">cr</span></div><div class="mk-k">Segment Revenue FY26</div><div class="mk-d '+pctClass(seg.rev26,seg.rev25)+'">'+pct(seg.rev26,seg.rev25)+' YoY '+cite(SEG_SRC.rev)+'</div></div>'+
       '<div class="mini-kpi"><div class="mk-val">\u20b9'+fmt(seg.pbit26)+'<span class="mk-u">cr</span></div><div class="mk-k">Segment PBIT FY26</div><div class="mk-d '+pctClass(seg.pbit26,seg.pbit25)+'">'+pct(seg.pbit26,seg.pbit25)+' YoY '+cite(SEG_SRC.pbit)+'</div></div>'+
-      '<div class="mini-kpi"><div class="mk-val">'+((seg.pbit26/seg.rev26)*100).toFixed(1)+'<span class="mk-u">%</span></div><div class="mk-k">PBIT Margin FY26</div><div class="mk-d">Derived from segment revenue &amp; PBIT</div></div>'+
+      '<div class="mini-kpi"><div class="mk-val">'+((seg.pbit26/seg.rev26)*100).toFixed(1)+'<span class="mk-u">%</span></div><div class="mk-k">PBIT Margin FY26</div><div class="mk-d">Derived</div></div>'+
       '<div class="mini-kpi"><div class="mk-val">\u20b9'+fmt(seg.inflow26)+'<span class="mk-u">cr</span></div><div class="mk-k">Segment Order Inflow FY26</div><div class="mk-d">'+cite(SEG_SRC.inflow)+'</div></div>'+
       '</div>';
-    html += '<div class="icp-warn"><i class="fa fa-circle-info"></i> Figures above are for the <strong>'+esc(ic.seg)+'</strong> reporting segment as a whole. L&amp;T does not disclose revenue or profit separately at Independent Company level in the Annual Report.</div>';
+    html += '<div class="icp-warn" style="margin-bottom:14px"><i class="fa fa-circle-info"></i> These figures are for the <strong>'+esc(ic.seg)+'</strong> reporting segment as a whole \u2014 L&amp;T does not disclose revenue/profit separately at Independent Company level.</div>';
   }
 
-  if(note){
-    html += '<div class="pat" style="margin-top:14px"><div class="pat-num">Segment commentary '+cite(note.p)+'</div><div class="pat-body"><ul class="tight">'+
-      note.pts.map(function(p){ return "<li>"+esc(p)+"</li>"; }).join("")+'</ul></div></div>';
+  if(prof && prof.achievements && prof.achievements.length){
+    html += '<div class="pat" style="margin-bottom:10px"><div class="pat-num">FY2025-26 Achievements '+(prof.achievementsSrc?cite(prof.achievementsSrc):"")+'</div><div class="pat-body"><ul class="tight">'+
+      prof.achievements.map(function(a){ return "<li>"+esc(a)+"</li>"; }).join("")+'</ul></div></div>';
   }
-
-  if(ic.deep){
-    html += '<div style="margin-top:14px"><button class="ubtn" id="icp-deep-btn"><i class="fa fa-arrow-right"></i> Open full CMM deep dive in Sector Intelligence</button></div>';
+  if(prof && prof.outlook && prof.outlook.length){
+    html += '<div class="pat" style="margin-bottom:10px"><div class="pat-num">Outlook '+(prof.outlookSrc?cite(prof.outlookSrc):"")+'</div><div class="pat-body"><ul class="tight">'+
+      prof.outlook.map(function(o){ return "<li>"+esc(o)+"</li>"; }).join("")+'</ul></div></div>';
   }
+  if(prof && prof.risk){
+    html += '<div class="pat risk" style="margin-bottom:10px"><div class="pat-num"><i class="fa fa-triangle-exclamation"></i> Risk Flag</div><div class="pat-body">'+esc(prof.risk)+'</div></div>';
+  }
+  if(prof && prof.lakshya){
+    html += '<div class="icp-warn" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E40AF"><i class="fa fa-bullseye"></i> <strong>Lakshya 2031 alignment:</strong>&nbsp;'+esc(prof.lakshya)+'</div>';
+  }
+  if(!prof){
+    html += '<div class="mod-req"><i class="fa fa-triangle-exclamation"></i><div class="mod-req-t">IC-specific narrative not yet extracted</div><div class="mod-req-d">Only segment-level financials are available above for this IC.</div></div>';
+  }
+  return html;
+}
 
-  document.getElementById("ic-profile-body").innerHTML = html;
+function openICProfile(name){
+  document.getElementById("ic-profile-body").innerHTML = icProfileHTML(name);
   var card = document.getElementById("ic-profile-card");
   card.style.display = "block";
-  var deepBtn = document.getElementById("icp-deep-btn");
-  if(deepBtn) deepBtn.addEventListener("click", function(){ jumpTab("sector"); });
   card.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function closeICProfile(){ document.getElementById("ic-profile-card").style.display="none"; }
+
+/* ═══════════ SECTOR INTELLIGENCE — ALL 23 ICs GALLERY ═══════════ */
+function renderSectorGallery(){
+  var grid = document.getElementById("sector-gallery");
+  var allICs = [];
+  Object.keys(ORG_STRUCTURE).forEach(function(g){
+    ORG_STRUCTURE[g].ics.forEach(function(ic){ allICs.push({ic:ic, grp:g}); });
+  });
+  grid.innerHTML = allICs.map(function(x){
+    var prof = IC_PROFILES[x.ic.n];
+    var kpi = prof && prof.kpis && prof.kpis.length ? prof.kpis[0] : null;
+    return '<div class="sect-card" data-ic="'+esc(x.ic.n)+'">'+
+      '<div class="sect-grp">'+esc(x.grp)+'</div>'+
+      '<div class="sect-name">'+esc(x.ic.n)+'</div>'+
+      (x.ic.h?'<div class="sect-head">'+esc(x.ic.h)+'</div>':'')+
+      '<div class="sect-ov">'+(prof && prof.overview ? esc(prof.overview.slice(0,150))+(prof.overview.length>150?"\u2026":"") : "Segment-level financials available; dedicated narrative pending.")+'</div>'+
+      (kpi ? '<div class="sect-kpi"><strong>'+esc(kpi.v)+'</strong><span>'+esc(kpi.k)+'</span></div>' : '')+
+      (prof && prof.risk ? '<div class="sect-flag">\u26a0 Risk flagged</div>' : '')+
+      '</div>';
+  }).join("");
+  var cards = grid.querySelectorAll(".sect-card");
+  for(var i=0;i<cards.length;i++){
+    cards[i].addEventListener("click", function(){
+      var n = this.getAttribute("data-ic");
+      document.getElementById("sector-detail-title").innerHTML = '<i class="fa fa-building"></i> '+esc(n);
+      document.getElementById("sector-detail-body").innerHTML = icProfileHTML(n);
+      var card = document.getElementById("sector-detail-card");
+      card.style.display = "block";
+      card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  }
+}
+function closeSectorDetail(){ document.getElementById("sector-detail-card").style.display="none"; }
+
+/* ═══════════ LAKSHYA 2031 — IC ALIGNMENT MAP ═══════════ */
+function renderLakshyaMap(){
+  var rows = [];
+  Object.keys(ORG_STRUCTURE).forEach(function(g){
+    ORG_STRUCTURE[g].ics.forEach(function(ic){
+      var prof = IC_PROFILES[ic.n];
+      rows.push({n:ic.n, seg:ic.seg, lakshya: prof && prof.lakshya ? prof.lakshya : "Not yet mapped",
+        kpi: prof && prof.kpis && prof.kpis.length ? prof.kpis[0].k+": "+prof.kpis[0].v : "\u2014"});
+    });
+  });
+  document.getElementById("lakshya-map-body").innerHTML = rows.map(function(r){
+    return '<tr><td><strong>'+esc(r.n)+'</strong></td><td>'+esc(r.seg)+'</td><td>'+esc(r.lakshya)+'</td><td style="font-size:10.5px;color:#64748B">'+esc(r.kpi)+'</td></tr>';
+  }).join("");
+}
+
+/* ═══════════ IC-SPECIFIC RISK FLAGS ═══════════ */
+function renderICRisks(){
+  var flagged = [];
+  Object.keys(ORG_STRUCTURE).forEach(function(g){
+    ORG_STRUCTURE[g].ics.forEach(function(ic){
+      var prof = IC_PROFILES[ic.n];
+      if(prof && prof.risk) flagged.push({n:ic.n, seg:ic.seg, risk:prof.risk});
+    });
+  });
+  var el = document.getElementById("ic-risk-grid");
+  if(!flagged.length){ el.innerHTML = '<div class="alert-empty">No IC-specific risk flags extracted yet.</div>'; return; }
+  el.innerHTML = flagged.map(function(f){
+    return '<div class="risk-card" style="border-top-color:#DC2626"><div class="risk-head"><div class="risk-t">'+esc(f.n)+'</div><span class="risk-cat" style="background:#FEE2E2;color:#991B1B">'+esc(f.seg)+'</span></div>'+
+      '<div class="risk-d">'+esc(f.risk)+'</div></div>';
+  }).join("");
+}
 
 /* ═══════════ STRATEGY ═══════════ */
 function renderStrategy(){
@@ -233,29 +322,6 @@ function renderStrategy(){
 
 /* ═══════════ SECTOR INTELLIGENCE (CMM) ═══════════ */
 function renderSector(){
-  document.getElementById("cmm-scope").innerHTML =
-    '<div class="pat"><div class="pat-num">Structure</div><div class="pat-body">'+esc(CMM.structure)+' '+cite(CMM.scopeSrc)+'</div></div>'+
-    '<div class="pat"><div class="pat-num">Business scope</div><div class="pat-body">'+esc(CMM.scope)+' '+cite(CMM.scopeSrc)+'</div></div>';
-
-  document.getElementById("cmm-env").innerHTML = CMM.environment.map(function(e){
-    return '<div class="pat"><div class="pat-num">'+esc(e.t)+' '+cite(e.p)+'</div><div class="pat-body">'+esc(e.d)+'</div></div>';
-  }).join("");
-
-  document.getElementById("cmm-ach").innerHTML = '<ul class="tight">'+CMM.achievements.map(function(a){ return "<li>"+esc(a)+"</li>"; }).join("")+'</ul>'+
-    '<div class="cite-line">'+cite(CMM.achievementsSrc)+'</div>';
-
-  document.getElementById("cmm-init").innerHTML = '<ul class="tight">'+CMM.initiatives.map(function(a){ return "<li>"+esc(a)+"</li>"; }).join("")+'</ul>'+
-    '<div class="cite-line">'+cite(CMM.initiativesSrc)+'</div>';
-
-  document.getElementById("cmm-outlook").innerHTML = CMM.outlook.map(function(o){
-    return '<div class="pat'+(o.t==="Risk to watch"?" risk":"")+'"><div class="pat-num">'+esc(o.t)+' '+cite(o.p)+'</div><div class="pat-body">'+esc(o.d)+'</div></div>';
-  }).join("");
-
-  document.getElementById("cmm-lead").innerHTML =
-    '<div class="org-ic hl" style="cursor:default"><div class="org-ic-name">'+esc(CMM.leadership.n)+'</div>'+
-    '<div class="org-ic-head">'+esc(CMM.leadership.r)+'</div>'+
-    '<div class="org-ic-sub">'+esc(CMM.leadership.d)+' '+cite(CMM.leadership.p)+'</div></div>';
-
   var others = null;
   for(var i=0;i<SEGMENTS.length;i++){ if(SEGMENTS[i].n==="Others") others = SEGMENTS[i]; }
   if(_charts.others) _charts.others.destroy();
@@ -278,6 +344,7 @@ function renderRisks(){
       '<div class="risk-m"><strong>Mitigation:</strong> '+esc(r.m)+'</div>'+
       '<div class="cite-line">'+cite(r.p)+'</div></div>';
   }).join("");
+  renderICRisks();
 }
 
 /* ═══════════ ESG & CAPITALS ═══════════ */
@@ -776,6 +843,7 @@ function wireEvents(){
   document.getElementById("file-input").addEventListener("change", handleFileSelect);
   document.getElementById("btn-browse").addEventListener("click", function(){ document.getElementById("file-input").click(); });
   document.getElementById("ic-profile-close").addEventListener("click", closeICProfile);
+  document.getElementById("sector-detail-close").addEventListener("click", closeSectorDetail);
 
   var aiBtns = document.querySelectorAll(".btn-ai-config");
   for(var k=0;k<aiBtns.length;k++) aiBtns[k].addEventListener("click", openAIConfig);
@@ -806,7 +874,9 @@ function init(){
   renderFinancials();
   renderOrgGrid();
   renderStrategy();
+  renderLakshyaMap();
   renderSector();
+  renderSectorGallery();
   renderRisks();
   renderESG();
   renderVerify();

@@ -208,56 +208,45 @@
   </div>
 
   <div class="card">
+    <div class="card-head"><div class="card-title"><i class="fa fa-diagram-project"></i> Lakshya 2031 — Independent Company Alignment Map</div><span class="card-badge">How each IC's own KPI tracks Lakshya progress</span></div>
+    <div class="card-body tbl-wrap">
+      <table class="oem-tbl">
+        <thead><tr><th>Independent Company</th><th>Segment</th><th>Lakshya 2031 Relevance</th><th>Primary tracking KPI</th></tr></thead>
+        <tbody id="lakshya-map-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="card-head"><div class="card-title"><i class="fa fa-globe"></i> Macro Outlook — CY2026</div><span class="card-badge">p.38</span></div>
     <div class="card-body" id="macro-body"></div>
   </div>
 </div>
 
-<!-- ══ SECTOR INTELLIGENCE ══ -->
+<!-- ══ SECTOR INTELLIGENCE — ALL 23 ICs ══ -->
 <div class="section" id="sec-sector">
   <div class="sec-head">
-    <div class="sec-title">Sector Intelligence — Construction &amp; Mining Machinery</div>
-    <div class="sec-sub">Deep dive on the CMM division within the Others segment. Source: Integrated Annual Report 2025-26, p.157–162.</div>
+    <div class="sec-title">Sector Intelligence — All 23 Independent Companies</div>
+    <div class="sec-sub">Every IC below has a business-unit-level profile sourced from its dedicated MD&amp;A section in the Integrated Annual Report 2025-26. Click any card for the full deep dive — overview, tracking KPIs, achievements, outlook, risk flags and Lakshya 2031 alignment.</div>
   </div>
 
-  <div class="g6040">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-diagram-project"></i> Structure &amp; Scope</div></div>
-      <div class="card-body" id="cmm-scope"></div>
+  <div class="g4" id="sector-gallery" style="align-items:start;margin-bottom:20px"></div>
+
+  <div class="card" id="sector-detail-card" style="display:none;margin-bottom:20px">
+    <div class="card-head">
+      <div class="card-title" id="sector-detail-title"><i class="fa fa-building"></i></div>
+      <span class="card-badge" id="sector-detail-close" style="cursor:pointer">✕ Close</span>
     </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-user-tie"></i> Leadership Position</div><span class="card-badge">Verification recommended</span></div>
-      <div class="card-body" id="cmm-lead"></div>
-    </div>
+    <div class="card-body" id="sector-detail-body"></div>
   </div>
 
   <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-chart-line"></i> Business Environment FY2025-26</div></div>
-    <div class="card-body" id="cmm-env"></div>
-  </div>
-
-  <div class="g2">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-trophy"></i> Major Achievements</div></div>
-      <div class="card-body" id="cmm-ach"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-lightbulb"></i> Significant Initiatives</div></div>
-      <div class="card-body" id="cmm-init"></div>
-    </div>
-  </div>
-
-  <div class="g6040">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-binoculars"></i> Outlook</div></div>
-      <div class="card-body" id="cmm-outlook"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-chart-column"></i> Others Segment — Revenue &amp; PBIT</div><span class="card-badge">p.47–48</span></div>
-      <div class="card-body">
+    <div class="card-head"><div class="card-title"><i class="fa fa-tractor"></i> Featured Deep Dive — Construction, Mining &amp; Machinery</div><span class="card-badge">Your internship's core coverage area</span></div>
+    <div class="card-body">
+      <div class="g6040">
         <div class="ch h260"><canvas id="chartOthers"></canvas></div>
-        <div class="icp-warn" style="margin-top:12px"><i class="fa fa-circle-info"></i>
-        <div>CMM revenue is <strong>not separately disclosed</strong>. The Others segment bundles Realty, CE&amp;IPDD (incl. CMM), Smart Infrastructure and digital platforms/data centres. Segment-level figures shown above.</div></div>
+        <div class="icp-warn"><i class="fa fa-circle-info"></i>
+        <div>CMM revenue is <strong>not separately disclosed</strong>. The Others segment (chart, left) bundles Realty, CE&amp;IPDD (incl. CMM), Smart Infrastructure and digital platforms/data centres. Click the "Construction, Mining &amp; Machinery" card above for the full narrative profile.</div></div>
       </div>
     </div>
   </div>
@@ -270,6 +259,12 @@
     <div class="sec-sub">Principal risks and mitigations as disclosed in the Risk Management Framework, Integrated Annual Report 2025-26, p.35–38.</div>
   </div>
   <div class="g2" id="risk-grid"></div>
+
+  <div class="sec-head" style="margin-top:24px">
+    <div class="sec-title" style="font-size:15px">Independent Company &amp; Business-Specific Risk Flags</div>
+    <div class="sec-sub">Risks called out in each business unit's own Outlook commentary, distinct from the Group-level register above.</div>
+  </div>
+  <div class="g2" id="ic-risk-grid"></div>
 </div>
 
 <!-- ══ ESG ══ -->
@@ -454,6 +449,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="data.js"></script>
+<script src="ic_profiles.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

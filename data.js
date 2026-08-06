@@ -259,3 +259,327 @@ var ALL_IC_NAMES = [];
 Object.keys(ORG_STRUCTURE).forEach(function(g){
   ORG_STRUCTURE[g].ics.forEach(function(ic){ ALL_IC_NAMES.push(ic.n); });
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   IC-LEVEL PROFILES — verified, page-cited detail per Independent
+   Company: overview, major orders/achievements, outlook, and
+   (where the report discloses it) explicit Lakshya 2031 alignment.
+   Financials are NOT fabricated at IC level — L&T discloses these
+   only at segment level (see SEGMENTS above); IC profiles carry
+   qualitative KPIs (order wins, capacity, safety, milestones)
+   which the report itself uses to evidence Lakshya progress.
+   ═══════════════════════════════════════════════════════════════ */
+var IC_PROFILES = {
+  "Heavy Civil Infrastructure": {
+    p: "p.61-66",
+    overview: "Market-leading EPC platform across Metros/HSR/Semi-HSR, Urban Tunnels, Hydel & Tunnels, Nuclear, Ports & Harbours and Defence Infrastructure. 19 executed/ongoing metro projects across 4 geographies.",
+    achievements: [
+      "Dubai-Abu Dhabi HSR: design-and-build contract for civil works and stations (Etihad HSR project)",
+      "Riyadh Metro Line 2 Extension: 1.3km elevated viaduct + 7.1km underground tunnel, 5 stations",
+      "3,000 MW Saidongar-1 Karjat and 1,500 MW Bhavali Pumped Storage Projects secured",
+      "KKNPP-5 & 6 Mechanical: nuclear reactor systems erection at Kudankulam",
+      "5 landmark projects inaugurated: Dabhol Breakwater, Thane Creek South Bridge, MMRC UGC-01, CMRL Phase-2, RRTS Package 7"
+    ],
+    outlook: "India's metro network has grown ~4x in a decade, now 3rd-largest globally by length. Union Budget FY27 reinforces infra-led growth via the Infrastructure Risk Guarantee Fund. Net Zero 2070 agenda expected to create opportunities across hydro, nuclear and pumped storage.",
+    emissions: 0.27, water: 4.5
+  },
+  "Transportation Infrastructure": {
+    p: "p.53-60",
+    overview: "Turnkey EPC for roads, runways, bridges, elevated corridors, railways, urban transit and airports, via two SBGs: Roads Bridges & Formations (RBF) and Railways Business Group (RBG).",
+    achievements: [
+      "T1 Track Works Package — Mumbai-Ahmedabad HSR, Mumbai-Vapi (157 RKM)",
+      "CORE Package EPC-6 — 1,200 TKM, CORE's largest-ever electrification project (Rajasthan)",
+      "Sharjah University Station and Riyadh Metro design-and-build contracts",
+      "RRTS Delhi-Meerut: entire 82 TKM mainline section completed and commercially operational",
+      "Automated steam curing system for track slabs; precast plinth track system (patent submitted)"
+    ],
+    outlook: "MoRTH FY27 allocation ₹3.09 lakh crore (+7.9% YoY); NHAI capex ₹1.87 lakh crore. Seven new HSR corridors announced in Union Budget FY27. National Rail Plan targets ~₹30 lakh crore cumulative investment by 2030.",
+    emissions: 0.10, water: 2.1
+  },
+  "Buildings & Factories": {
+    p: "p.49-52",
+    overview: "End-to-end builder across Health, Public Spaces, Airports, Residential, Commercial Buildings, Factories and Data Centers, organised under Health/Public Spaces/Airports SBG and a Residential/Commercial/Factories/Data Center SBG.",
+    achievements: [
+      "Luxury high-rise residential developments won in Bengaluru, Mumbai and Gurgaon",
+      "Electronics manufacturing plant (Kancheepuram) and glass manufacturing plant (Gujarat) orders",
+      "Key commissionings: Allahabad High Court, Kartavya Bhavan 1-3 Delhi, Seva Teerth Delhi",
+      "3D-printed luxury villas delivered in Bengaluru; PPVC delivered at Ayodhya Guest House Project"
+    ],
+    outlook: "Data center capacity additions of ~3 GW in India and ~6 GW across GCC expected by 2030. Union Budget 2026-27 raised PMSSY healthcare allocation ~4% to ₹11,307 crore; five new medical tourism hubs proposed.",
+    emissions: 0.08, water: 3.8
+  },
+  "Minerals & Metals": {
+    p: "p.77-80",
+    overview: "EPC across the full mineral-to-metal value chain plus a Products business (crushing equipment, surface miners, material handling, port/shipyard cranes), from hubs at Kansbahal (Odisha) and Kancheepuram (Tamil Nadu).",
+    achievements: [
+      "First Metal Tap at BALCO, Korba — historic milestone",
+      "Contracts from Tata Steel Jamshedpur (Coke Oven Battery, H-Blast Furnace Revamp)",
+      "Orders from Hindalco (Aluminium Smelter, Kansariguda) and Hindustan Zinc (Jumbo Cell House, Debari)",
+      "India's first indigenously designed Hybrid Tandem Wagon Tippler",
+      "Largest-capacity 1,100 TPH aggregate crushing plant commissioned at Fujairah, UAE"
+    ],
+    outlook: "India is world's 2nd-largest crude steel producer (168.4 Mt, +10% YoY); National Steel Policy targets 300 MTPA capacity by 2030. Government reaffirmed need for ~80 GW additional coal capacity by 2030.",
+    emissions: null, water: 1.6
+  },
+  "Renewables": {
+    p: "p.70-72",
+    overview: "Integrated EPC for GW-scale solar PV, BESS and hybrid renewables. Portfolio scaled from 3 GWp (2021) to 38 GWp solar, 0.02 to 15 GWHr BESS, 0 to 1.8 GWp wind — workforce spans 39 nationalities.",
+    achievements: [
+      "1.5 GW solar PV + 241 MWh BESS + 228 MW floating solar plants secured in India",
+      "6 GW solar PV EPC orders in Saudi Arabia; 800 MW solar restoration EPC in UAE",
+      "1.8 GW wind + 978 MWh BESS EPC orders in Central Asia",
+      "9.4 GW solar, 1.2 GWh BESS, 1.7 GW wind BoP completed in KSA during the year"
+    ],
+    outlook: "GCC targets ~230 GW RE by 2030 (KSA 130+ GW, UAE 30+ GW) against ~75 GW built. India targets ~400 GW RE by 2030 (267 GW in place). CIS aims to scale 6 GW to 36 GW. Combined opportunity exceeds 350 GW.",
+    emissions: 0.09, water: 1.0
+  },
+  "Power Transmission & Distribution": {
+    p: "p.67-70",
+    overview: "EPC + Digital Energy Solutions for T&D networks across 30 countries (SAARC, ASEAN, West Asia, Africa, North America, CIS). Tower fabrication capacity >1.1 lakh tonnes/year at Kancheepuram.",
+    achievements: [
+      "±800 kV HVDC transmission link secured in Western India",
+      "765 kV transmission line for RE evacuation in Southern India",
+      "3× 380kV substations + 5 transmission line packages in Saudi Arabia; 16 substations UAE, 10 Kuwait",
+      "Patent granted for hot-dip galvanising using Compressed Biogas (CBG) fuel — lowers carbon footprint",
+      "5 packages of 765 kV transmission lines commissioned in Gujarat and Rajasthan"
+    ],
+    outlook: "West Asia shifting from planned expansion to execution across GCC interconnection projects. Domestic growth from TBCB projects, 765kV network expansion and HVDC corridor development for RE evacuation.",
+    emissions: 0.04, water: 0.4
+  },
+  "Water & Effluent Treatment": {
+    p: "p.73-76",
+    overview: "End-to-end water lifecycle solutions — potable supply, irrigation, wastewater/industrial effluent treatment, desalination — via Domestic WET and International WET (West Asia, East Africa) SBGs, backed by an in-house Water Technology Centre.",
+    achievements: [
+      "South East Guwahati Water Supply Project, Assam — 98 MLD WTP, 555km pipeline network",
+      "Jhunjhunu-Surajgarh Water Supply Scheme, Rajasthan — 5,000km pipeline, 170 reservoirs",
+      "13 major projects commissioned in FY26, benefiting 3 million+ people",
+      "Molarband STP, Delhi — sewage treatment using in-house AGBR technology"
+    ],
+    outlook: "India's water/wastewater sector projected to grow ~12% CAGR to ~USD 18bn by FY29. JJM extended to 2028 with ~₹67,000 crore FY27 allocation. West Asian water infra market projected >8% CAGR by 2030.",
+    lakshya: "As the organisation progresses towards its Lakshya 2031 vision, strategic priorities will focus on advancing technology adoption, strengthening presence in emerging sectors, and enhancing operational efficiency and profitability.",
+    emissions: 0.05, water: 1.1
+  },
+  "Heavy Engineering & Manufacturing": {
+    p: "p.95-98",
+    overview: "Engineered-to-order equipment (reactors, pressure vessels, heat exchangers, nuclear components) from the A.M. Naik Heavy Engineering Complex, Hazira, organised into Reactor & Pressure Vessels, Heat Transfer Equipment, Process Plant Internals, MRU, Special Fabrication and Nuclear units, plus subsidiary L&T Special Steels & Heavy Forgings.",
+    achievements: [
+      "8 steam generators secured for 700 MWe PHWR, Rajasthan Atomic Power Project",
+      "7 of 12 steam generators delivered under the 700 MWe PHWR fleet programme",
+      "12 equipment packages won for a flagship blue hydrogen/CCUS project in South East Asia",
+      "5 major ADNOC NGL Train shutdowns executed, achieving 25% capacity increase",
+      "1,225-tonne hydrocracking reactor delivered; fastest-ever urea reactor delivery (11 months)"
+    ],
+    outlook: "SHANTI Act creates a medium-term nuclear opportunity aligned with India's 100 GWe target. Sustained shift from greenfield to brownfield MRU work. Forgings sector expected to grow ~6-8% CAGR.",
+    emissions: null, water: 0.4
+  },
+  "Construction, Mining & Machinery": {
+    p: "p.154-162",
+    overview: "See full Sector Intelligence tab — CMM is this platform's deep-dive Independent Company.",
+    achievements: ["See Sector Intelligence tab for the complete CMM profile."],
+    outlook: "See Sector Intelligence tab.",
+    emissions: null, water: null
+  },
+  "Precision Engineering & Systems": {
+    p: "p.99-101",
+    overview: "High-precision manufacturing and systems engineering across Land Platforms, Marine Platforms, Aerospace Systems and the newly incubated Electronics Products & Systems (EPS) vertical — defence electronics plus Power Electronics, Mobility, Industrial Robotics & Automation, and ESDM.",
+    achievements: [
+      "India's Indigenous Light Tank 'Zorawar' prototype developed",
+      "State-of-the-art shipyard at Kattupalli builds large warships and conventional submarines",
+      "Strategic Systems Complex (Talegaon) manufactures launch systems, radars, control systems",
+      "Trusted long-term partner to ISRO across technology streams and to Indian Navy's 'A Builder's Navy' programme"
+    ],
+    outlook: "L&T is now a strategic industry partner to India's Ministry of Defence, having entered defence (2001), aerospace (2020) and nuclear power (2026) as each sector opened to private participation.",
+    emissions: null, water: null
+  },
+  "LTM Limited (LTIMindtree)": {
+    p: "p.107-108",
+    overview: "AI-centric global technology services company and 'Business Creativity Partner' to 740+ clients across 40+ countries, 87,000+ employees, serving 12 industry verticals from Manufacturing to BFSI to Healthcare.",
+    achievements: [
+      "Rebranded from LTIMindtree to LTM Limited during FY26, repositioned around AI-centric services",
+      "BlueVerse agentic AI ecosystem launched for enterprise clients",
+      "740+ global clients served across travel, manufacturing, healthcare, life sciences, insurance, BFSI, energy, utilities, retail, media, hi-tech verticals"
+    ],
+    outlook: "Continuing pivot to an AI-led operating model under Lakshya 2031, converging AI, analytics, cloud and cybersecurity with deep domain expertise across all 12 verticals.",
+    emissions: null, water: null
+  },
+  "L&T Technology Services": {
+    p: "p.112",
+    overview: "Global leader in AI, Digital and Engineering R&D (ER&D) Services — 25+ countries, USD 1.22 billion annual revenue run rate, 69 Fortune 500 clients, 57 top ER&D companies, 23,800+ employees, 22 global design centres, 98 innovation labs.",
+    achievements: [
+      "Annual revenue run rate crossed USD 1.22 billion",
+      "Divested Smart World & Communication (SWC) business to reallocate capital to high-growth areas",
+      "'Pivot on Growth' strategy launched with an Engineering Intelligence (EI) approach"
+    ],
+    outlook: "Under Lakshya 31, LTTS is sharpening focus on Software & AI, Plant Build-Out & Modernisation, Energy, Automation/Digital Manufacturing, Next-Gen Compute, Software-Defined Mobility and MedTech.",
+    lakshya: "Under the Lakshya 31 plan, LTTS will sharpen its focus across technology initiatives... designed to accelerate growth across its three core segments, while reinforcing the company's position as a global engineering partner of choice.",
+    emissions: null, water: null
+  },
+  "Larsen & Toubro Vyoma (Data Centres)": {
+    p: "p.127-128",
+    overview: "Sovereign digital infrastructure platform — colocation, cloud infrastructure, AI-ready compute and managed services, positioned as hyperscale-grade with GPU-based AI capability.",
+    achievements: [
+      "24 MW of planned 30 MW Chennai Data Center commissioned in FY26",
+      "26 MW total operational capacity across Chennai and Panvel as at FY26 close",
+      "36 MW AI-ready green data centre under development at Mahape, Navi Mumbai (scalable to 100 MW)",
+      "Partnership with E2E Networks for a 'Make in India'-aligned cloud ecosystem"
+    ],
+    outlook: "India's data centre/cloud market expanding on digital adoption, AI-enabled applications and 5G. Expansion under evaluation into Gujarat and other states beyond Chennai/Mumbai.",
+    emissions: null, water: null
+  },
+  "L&T-SuFin / EduTech / Semiconductor Technologies": {
+    p: "p.117-124, p.145-146",
+    overview: "Three new-age platform businesses: L&T-SuFin (B2B digital marketplace for industrial/construction products with integrated finance & logistics), L&T EduTech (skilling platform), and L&T Semiconductor Technologies (LTSCT — fabless semiconductor product company, est. Nov 2023).",
+    achievements: [
+      "LTSCT structured into 6 product-centric business units across Mobility, Industrial, Energy, Data Center sectors",
+      "LTSCT acquired power module design assets from Fujitsu General Electronics (Japan)",
+      "L&T EduTech achieved NEBOSH Gold Learning Partner status",
+      "SuFin Limited incorporated as a dedicated wholly-owned subsidiary, business transferred 1 April 2026"
+    ],
+    outlook: "LTSCT aspires to be India's leading fabless semiconductor product organisation; partnership with Hon Young Semiconductor (Foxconn subsidiary) targets SiC semiconductors for automotive/industrial use.",
+    emissions: null, water: null
+  },
+  "Hyderabad Metro": {
+    p: "p.140-142",
+    overview: "L&T Metro Rail (Hyderabad) Ltd — DBFOT concession SPV operating 69.2km across 3 elevated corridors, ~46 years remaining on the concession (+7-year extension option). 18.5 Mn sq.ft. TOD rights, 4.74 Mn sq.ft. monetised to date.",
+    achievements: [
+      "Average daily ridership 4,17,000 in FY26 (from 4,44,000 in FY25, partly due to fare revision)",
+      "~16% of grid power requirement substituted with captive solar (12.4 MWp installed)",
+      "155 rainwater harvesting pits across stations/depots harvest ~58 Mn litres/year"
+    ],
+    outlook: "Share Purchase Agreement executed 29 April 2026 with Hyderabad Metro Rail Ltd (Govt. of Telangana) for L&T's full divestment of L&T MRHL, expected to conclude by 30 June 2026.",
+    emissions: null, water: null
+  },
+  "Nabha Power": {
+    p: "p.142-143",
+    overview: "Nabha Power Limited (NPL) — 2×700 MW supercritical thermal plant at Rajpura, Punjab; entire capacity contracted to PSPCL under a 25-year PPA (through 2039); fuel secured via 20-year FSA with Coal India subsidiaries.",
+    achievements: [
+      "Annual Plant Availability Factor (PAF) 96% — highest ever in NPL's history (~98% during paddy season)",
+      "Annual PLF ~79% vs all-India thermal average of ~60%",
+      "5% biomass co-firing achieved, complying with stipulated target",
+      "100% domestic coal supply secured from Coal India subsidiaries throughout FY26"
+    ],
+    outlook: "L&T Power Development Ltd signed a Securities Purchase Agreement with Torrent Power (16 Feb 2026) for divestment of L&T's entire 100% stake in NPL, subject to regulatory approvals.",
+    emissions: null, water: null
+  },
+  "L&T Realty": {
+    p: "p.148-151",
+    overview: "One of India's largest real estate companies — ~71 million sq.ft. development/revenue potential across residential, commercial and retail in 6 metro cities (Mumbai, Bengaluru, Chennai, Delhi-NCR). Businesses being consolidated under a single corporate entity.",
+    achievements: [
+      "Added ~15 million sq.ft. of premium residential development across Mumbai, Delhi-NCR, Bengaluru in FY26",
+      "~5 lakh sq.ft. of new commercial office space added",
+      "Funds employed grew 3.6% YoY to ₹8,972 crore following new project launches",
+      "Segment revenue (Others, bundled) grew 2.1% to ₹7,978 crore; operating margin improved to 31.3% from 29.2%"
+    ],
+    outlook: "Scheme of Arrangement underway to transfer Realty business to wholly-owned subsidiary L&T Realty Properties Ltd via slump sale, subject to regulatory approval — part of Lakshya 2031's push to accelerate growth in Financial Services and Realty.",
+    emissions: null, water: null
+  },
+  "L&T Finance": {
+    p: "p.130-132",
+    overview: "Upper Layer NBFC rated AAA (Domestic) / BBB (International), risk-first tech-first retail financier serving 2.8 crore+ customers. Retail loan book >₹1,19,500 crore, 98% retailisation, across Rural Business Finance, Farmer Finance, Urban Finance, SME Finance and Gold Finance.",
+    achievements: [
+      "Rural Business Finance grew 14% YoY to ₹29,367 crore, outperforming an industry-wide 16% portfolio contraction",
+      "Farm Equipment Finance: ~1.11 lakh units financed (from 95,000), loan book ~₹11,600 crore, +11% YoY",
+      "Micro LAP book scaled from ₹482 crore to ₹1,400+ crore via 260+ branches",
+      "Two-wheeler Finance: prime disbursement mix rose to 90%; portfolio grew 17% YoY on 'Project Cyclops' underwriting",
+      "Collection efficiency 99.8%; 0-DPD book 96.4% in Farm Equipment Finance"
+    ],
+    outlook: "Lakshya 2031 explicitly calls for accelerated growth in Financial Services. 'Project Nostradamus' AI-driven portfolio management engine to be deployed in FY27 for predictive risk management.",
+    lakshya: "Drive accelerated growth in Financial Services and Realty businesses — Lakshya 2031 Strategic Objective (Existing Businesses).",
+    emissions: null, water: null
+  }
+};
+// Aliases so IC name variants used elsewhere resolve to the same profile
+IC_PROFILES["Hydrocarbon Onshore"] = {
+  p:"p.84-86", overview:"Onshore EPCC — oil & gas field development, refining, petrochemicals, fertilisers, LNG storage, coal gasification. Engineering hubs at Mumbai, Vadodara, Chennai plus KSA and Oman subsidiaries.",
+  achievements:["Ultra-mega order from QatarEnergy LNG for NGL-5 Plant","Large order from Saudi Aramco (Unconventional Resources Maintain Potential Program)","BPCL order for LLDPE/HDPE Swing Unit at Bina Refinery","Petronet LNG order for LNG/ethane double-wall storage tanks, Dahej"],
+  outlook:"Positive outlook on sustained India and West Asia energy investment across refining, petrochemicals, LNG, coal gasification and fertilisers.", emissions:0.06, water:0.8
+};
+IC_PROFILES["Hydrocarbon Offshore"] = {
+  p:"p.87-89", overview:"EPCIC solutions for offshore oil & gas globally — process complexes, subsea pipelines, FPSO topsides, decommissioning. Fabrication yards at Hazira, Kattupalli (India) and Sohar (Oman), 2M+ sq.m yard space.",
+  achievements:["Ultra-mega Saudi Aramco order: Zuluf Redevelopment PKG 1&2 (15 platform replacements)","Two Saudi Aramco orders for 10 jackets + 2 Production Deck Modules","Al Khafji Joint Operations order for EPCIC of 7 jackets"],
+  outlook:"Structurally strong sector on rising oil & gas consumption; ONGC offshore tendering accelerating in India; LNG capacity expansions driving module fabrication demand.", emissions:0.08, water:null
+};
+IC_PROFILES["Offshore Windfarm"] = {
+  p:"p.90-91", overview:"Turnkey EPCI for offshore HVAC/HVDC substations and Wind Turbine Generator foundations (fixed & floating). European entry formalised in FY26 via L&T Energy Offshore Wind B.V. (Netherlands).",
+  achievements:["Ultra-mega HVDC order for TenneT's (Dutch-German TSO) offshore wind programme","Pre-FEED engagement for RWE's Dogger Bank South Project foundations"],
+  outlook:"Global offshore wind installations projected to reach ~240 GW by 2030 (from ~85 GW in 2025). Europe and Far East are near-term priorities; India and Asia-Pacific under active consideration.", emissions:null, water:null
+};
+IC_PROFILES["CarbonLite Solutions"] = {
+  p:"p.92-93", overview:"EPC for BTG (boiler-turbine-generator) islands of coal-based power plants, plus emerging nuclear turbine-island and pumped-storage turbine-generator solutions. JVs with Mitsubishi Heavy Industries, Howden Group and Sargent & Lundy.",
+  achievements:["High-value 800MW ultra-supercritical orders won in Bihar, Madhya Pradesh, Chhattisgarh","Commercial operation declared for multiple ultra-supercritical units in Bihar and UP","Operational acceptance for 11 FGD units across 4 states"],
+  outlook:"CEA projects ~307 GW coal/lignite capacity requirement by FY35; ~22 GW of coal capacity awarded in FY26 alone. Coal remains 70-75% of India's electricity generation.", emissions:null, water:null
+};
+IC_PROFILES["Green & Clean Energy"] = {
+  p:"p.145-147", overview:"L&T's green hydrogen/ammonia entry — Asset Development (BOO platforms LTGEK, PGHPL) plus Hi-Tech Manufacturing of electrolysers via L&T Electrolysers Ltd (LTEL), Hazira. Reported under Development Projects segment, not Energy.",
+  achievements:["10 KTPA green hydrogen supply contract secured from IOCL (25-year term)","Joint development arrangement with ITOCHU Corporation for green ammonia in western India","India's first giga-scale expandable high-pressure alkaline electrolyser facility commissioned, Hazira","Electrolyser supply chain 85%+ indigenised"],
+  outlook:"India targets 5 MMTPA green hydrogen capacity by 2030. Green hydrogen priced ₹279-336/kg, green ammonia ₹49.75/kg via SECI auctions. Part of Lakshya 2031's named 'new businesses' growth engines.",
+  lakshya:"New businesses (Green Hydrogen/Ammonia, Offshore/Onshore Wind, SuFin, Semiconductor, Industrial Electronics, L&T Vyoma): to be positioned as the growth engines for the 2030s.",
+  emissions:null, water:null
+};
+
+/* ---------- Enhanced ESG: emissions detail (p.216-217) ---------- */
+var EMISSIONS_DETAIL = {
+  scope1: {v26: 617113, v25: 603953, v24: 635646, unit:"tCO2e", p:"p.217", note:"Includes fugitive emissions of 10,941 tCO2e"},
+  scope2: {marketBased: 289920, locationBased: 359421, unit:"tCO2e", p:"p.216"},
+  scope3: {v26: 6548226, v25: 7458242, unit:"tCO2e", p:"p.216",
+    categories: [
+      {c:"Purchased goods & services", v26:6380211, v25:7271731},
+      {c:"Upstream transportation & distribution", v26:77487, v25:126338},
+      {c:"Employee commuting", v26:50014, v25:43925},
+      {c:"Business travel", v26:13717, v25:14048},
+      {c:"Waste generated in operations", v26:14182, v25:null},
+      {c:"Downstream transportation & distribution", v26:11135, v25:null},
+      {c:"Capital goods", v26:1114, v25:null},
+      {c:"Fuel- and energy-related activities", v26:355, v25:null},
+      {c:"Downstream leased assets", v26:11, v25:2201}
+    ]
+  },
+  intensityTrend: [{y:"2023-24", v:7.8}, {y:"2024-25", v:6.2}, {y:"2025-26", v:5.9}],
+  intensityChange: "-4.8% YoY, primarily due to reduction in energy intensity"
+};
+
+/* IC-level Scope 1+2 emissions and water withdrawal (top 10 businesses, p.217, p.223) */
+var IC_EMISSIONS = [
+  {ic:"Heavy Civil Infrastructure", short:"HCI", emissions:0.27, water:4.5},
+  {ic:"Transportation Infrastructure", short:"TI", emissions:0.10, water:2.1},
+  {ic:"Renewables", short:"RENU", emissions:0.09, water:1.0},
+  {ic:"Buildings & Factories", short:"B&F", emissions:0.08, water:3.8},
+  {ic:"Hydrocarbon Offshore", short:"LTEH-Offshore", emissions:0.08, water:null},
+  {ic:"Hydrocarbon Onshore", short:"LTEH-Onshore", emissions:0.06, water:0.8},
+  {ic:"Water & Effluent Treatment", short:"WET", emissions:0.05, water:1.1},
+  {ic:"Power Transmission & Distribution", short:"PT&D", emissions:0.04, water:0.4},
+  {ic:"Minerals & Metals", short:"M&M", emissions:0.03, water:1.6},
+  {ic:"Others (HE, Offices, CarbonLite, PES + other businesses)", short:"Others", emissions:0.10, water:1.7}
+];
+var IC_EMISSIONS_SRC = "p.217 (emissions), p.223 (water) — top 10 businesses only, as disclosed";
+
+/* ---------- Lakshya ESG targets: 2026 achieved vs 2031 in progress (p.225) ---------- */
+var ESG_LAKSHYA_TARGETS = {
+  lakshya26: {
+    label: "Lakshya 2026 medium-term targets (vs FY2020-21 baseline) — cycle just completed",
+    items: [
+      {t:"Emissions Intensity Reduction", target:"30% by FY2025-26", status:"Cycle completed"},
+      {t:"Energy Intensity Reduction", target:"25% by FY2025-26", status:"Cycle completed"},
+      {t:"Sapling Plantation", target:"1.5-2 Mn saplings/year", status:"Cycle completed"}
+    ]
+  },
+  lakshya31: {
+    label: "Lakshya 2031 targets (FY2026-27 to FY2030-31, vs FY2025-26 baseline) — finalisation underway",
+    items: [
+      {t:"Emissions Intensity Reduction"}, {t:"Energy Intensity Reduction"},
+      {t:"Renewable % in Electricity Consumption by FY2030-31"},
+      {t:"Net Freshwater Withdrawal Intensity Reduction"},
+      {t:"Non-Hazardous Waste Recycling by FY2030-31"},
+      {t:"% Sustainable Materials Used"},
+      {t:"Zero-Waste-to-Landfill by FY2030-31", scope:"All manufacturing facilities + 10% of EPC project sites in India"}
+    ]
+  },
+  p: "p.225"
+};
+
+/* ---------- Freshwater initiatives (p.223) ---------- */
+var WATER_INITIATIVES = [
+  {t:"Rainwater harvesting, Hazira", d:"Structured rainwater harvesting pond at AM Naik Heavy Engineering Complex — estimated freshwater withdrawal reduction of ~30,000 kl.", p:"p.223"},
+  {t:"Well revival, Mumbai (L&T Realty)", d:"Defunct well at a Sewri residential project revived into a multi-ring recharge structure — estimated reduction of ~17,000 kl.", p:"p.223"},
+  {t:"Containerised STP (WET business)", d:"Modular MBBR+UF sewage treatment plant deployed at a Mumbai project site, reusing treated water for curing, hydrotesting, dust suppression — ~36,050 kl freshwater withdrawal avoided in FY26, payback ~3 years.", p:"p.223"}
+];
