@@ -358,6 +358,60 @@ function renderESG(){
   document.getElementById("esg-targets").innerHTML = ESG_TARGETS.map(function(t){
     return '<div class="pat"><div class="pat-num">'+esc(t.t)+' '+cite(t.p)+'</div><div class="pat-body">'+esc(t.d)+'</div></div>';
   }).join("");
+
+  // Lakshya 2026 vs 2031 ESG targets
+  if(typeof ESG_LAKSHYA_TARGETS !== "undefined"){
+    var l = ESG_LAKSHYA_TARGETS;
+    document.getElementById("esg-lakshya-26").innerHTML = '<div class="up-label" style="margin-bottom:8px">'+esc(l.lakshya26.label)+'</div>'+
+      l.lakshya26.items.map(function(it){
+        return '<div class="pat"><div class="pat-num">'+esc(it.t)+'</div><div class="pat-body">Target: <strong>'+esc(it.target)+'</strong> \u2014 '+esc(it.status)+'</div></div>';
+      }).join("");
+    document.getElementById("esg-lakshya-31").innerHTML = '<div class="up-label" style="margin-bottom:8px">'+esc(l.lakshya31.label)+'</div>'+
+      l.lakshya31.items.map(function(it){
+        return '<div class="pat" style="border-left-color:#F59E0B"><div class="pat-num">'+esc(it.t)+'</div><div class="pat-body">'+(it.scope?"Scope: "+esc(it.scope):"Target finalisation underway \u2014 not yet published")+'</div></div>';
+      }).join("")+'<div class="cite-line">'+cite(l.p)+'</div>';
+  }
+
+  // Per-IC emissions & water (top 10 businesses)
+  if(typeof IC_EMISSIONS !== "undefined"){
+    document.getElementById("ic-emissions-table").innerHTML =
+      '<table class="oem-tbl"><thead><tr><th>Business</th><th class="num">Scope 1+2 Emissions (Mn tCO2e)</th><th class="num">Water Withdrawal (Mn kl)</th></tr></thead><tbody>'+
+      IC_EMISSIONS.map(function(r){
+        return '<tr><td>'+esc(r.ic)+' <span style="color:#94A3B8;font-size:10px">('+esc(r.short)+')</span></td><td class="num">'+(r.emissions!=null?r.emissions:"\u2014")+'</td><td class="num">'+(r.water!=null?r.water:"\u2014")+'</td></tr>';
+      }).join("")+'</tbody></table><div class="cite-line" style="margin-top:8px">'+cite(IC_EMISSIONS_SRC)+'</div>';
+  }
+
+  // Water-saving initiatives
+  if(typeof WATER_INITIATIVES !== "undefined"){
+    document.getElementById("water-initiatives").innerHTML = WATER_INITIATIVES.map(function(w){
+      return '<div class="pat"><div class="pat-num">'+esc(w.t)+' '+cite(w.p)+'</div><div class="pat-body">'+esc(w.d)+'</div></div>';
+    }).join("");
+  }
+
+  // Scope 1/2/3 emissions detail
+  if(typeof EMISSIONS_DETAIL !== "undefined"){
+    var ed = EMISSIONS_DETAIL;
+    if(_charts.emTrend) _charts.emTrend.destroy();
+    _charts.emTrend = new Chart(document.getElementById("chartEmissionsTrend"), {
+      type:"line",
+      data:{labels: ed.intensityTrend.map(function(t){return t.y;}),
+        datasets:[{label:"Emissions intensity (tCO2e/\u20b9cr)", data: ed.intensityTrend.map(function(t){return t.v;}),
+          borderColor:"#1B3A6B", backgroundColor:"rgba(27,58,107,.1)", fill:true, tension:.3, pointRadius:4}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{y:{beginAtZero:false,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}}
+    });
+    document.getElementById("emissions-note").innerHTML =
+      "Scope 1 (FY26): "+fmt(ed.scope1.v26)+" tCO2e "+cite(ed.scope1.p)+" \u00b7 Scope 2 (market-based): "+fmt(ed.scope2.marketBased)+" tCO2e "+cite(ed.scope2.p)+" \u00b7 "+esc(ed.intensityChange);
+
+    var scope3sorted = ed.scope3.categories.slice().sort(function(a,b){ return b.v26-a.v26; });
+    document.getElementById("scope3-table").innerHTML =
+      '<table class="oem-tbl"><thead><tr><th>Category</th><th class="num">FY25</th><th class="num">FY26</th></tr></thead><tbody>'+
+      scope3sorted.map(function(c){
+        return '<tr><td>'+esc(c.c)+'</td><td class="num">'+(c.v25!=null?fmt(c.v25):"\u2014")+'</td><td class="num">'+fmt(c.v26)+'</td></tr>';
+      }).join("")+
+      '<tr class="tot"><td><strong>Total Scope 3</strong></td><td class="num"><strong>'+fmt(ed.scope3.v25)+'</strong></td><td class="num"><strong>'+fmt(ed.scope3.v26)+'</strong></td></tr>'+
+      '</tbody></table>';
+  }
 }
 
 /* ═══════════ CLAUDE API KEY ═══════════ */
