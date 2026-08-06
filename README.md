@@ -1,14 +1,26 @@
-# L&T Strategic Intelligence & Alerts Platform
+# L&T Strategic Intelligence Platform
 
-Standalone platform — **separate from, and does not modify, the existing L&T CMMB Dashboards** (`sampurnanandofficial1/lntcmmb`).
+A standalone intelligence platform for L&T's Central Strategy Department.
 
-**Live:** https://lnt-strategic-intel.web.app (after first deploy) · Mirror: https://sampurnanandofficial1.github.io/lnt-strategic-intel
+**Live:** https://lnt-strategic-intel.web.app
 
-## What it does
+## Modules
 
-1. **L&T Snapshot** — Group business structure (23 ICs), Lakshya 2031 update, CMM business profile — all extracted from the FY2025-26 Integrated Annual Report with page-level source citations.
-2. **Document Intelligence** — Paste any news article, report excerpt, or press release. Claude AI (bring-your-own API key, stored only in your browser) classifies it: which L&T Independent Companies/sectors are affected, severity, sentiment, and a recommended action.
-3. **Alerts Feed** — Every classified document is stored in Firestore (`intel_alerts` collection — a new collection, isolated from the existing dashboards' data) and streamed live to a filterable alerts feed.
+| Module | What it does |
+|---|---|
+| **Executive Overview** | Group KPIs, Lakshya 2031 update, storyboard navigation, recent alerts |
+| **L&T Group & ICs** | Full Independent Company organogram (source: FY25-26 Integrated Annual Report, p.18–19); click any IC for its profile |
+| **Sector Intelligence** | Deep-dive sector profile (currently: Construction & Mining Machinery); other sectors marked "Verification Required" pending dedicated research rather than filled with placeholder data |
+| **News & Document Intel** | Paste any article/report/press release → Claude AI classifies affected ICs/sectors, news type, severity, sentiment, SWOT category, and recommended action |
+| **Strategic Alerts** | Live, filterable feed of every classified document |
+| **SWOT Evolution** | Strength/Weakness/Opportunity/Threat view built automatically from ingested alerts, plus an alert-volume trend chart |
+| **Search Everything** | Client-side search across ICs, sectors, and alerts |
+| **AI Copilot** | Chat interface answering questions using only the platform's own org data + ingested alerts — states explicitly when it doesn't have the information rather than guessing |
+| **Source Verification** | Sourcing methodology and full source log |
+
+## What's deliberately not built yet
+
+Per a "never fabricate, never guess" policy: **Competitor Intelligence** (live market cap/EBITDA feeds), the **NSE/BSE corporate calendar**, and sector profiles beyond CMM all require either a paid financial data API or dedicated primary research per item — they are not stubbed with invented numbers. Tell me which one to build next and what data source (if any) to connect, and I'll extract and wire it in the same way CMM was built.
 
 ## Access
 
@@ -18,22 +30,22 @@ Standalone platform — **separate from, and does not modify, the existing L&T C
 | Password | `Lnt@2026` |
 | Session | 30 days |
 
-## Setup required (one-time)
+## Setup (one-time)
 
-1. Add repo secret `FIREBASE_SERVICE_ACCOUNT` at `Settings → Secrets and variables → Actions` (same Firebase project service account JSON used for the CMMB dashboards — generate fresh from Firebase Console → Project Settings → Service Accounts if you don't have it saved).
+1. Repo secret `FIREBASE_SERVICE_ACCOUNT` is already configured under Settings → Secrets and variables → Actions.
 2. Push to `main` or run the **Deploy** workflow manually from the Actions tab.
-3. In the app, click **Configure AI** and paste an Anthropic API key to enable document classification.
+3. In the app, open **News & Document Intel** → **Configure AI** and paste an Anthropic API key (stored only in your browser) to enable classification and the Copilot.
 
 ## Architecture
 
-- Static HTML/CSS/JS (no build step) — same design language as the CMMB dashboards for visual consistency, but zero shared files or nav links.
-- **Firebase project:** `lntcmmb-intelligence1` (shared infrastructure) — **Hosting site:** `lnt-strategic-intel` (new, separate site — does not touch the `lntcmmb-dashboards` site).
-- **Firestore collection:** `intel_alerts` (new collection — does not read or write any existing collection).
-- Deploys via GitHub Actions (`.github/workflows/deploy.yml`), independent of the `lntcmmb` repo's workflows.
+- Static HTML/CSS/JS, no build step.
+- **Firebase project:** `lntcmmb-intelligence1` · **Hosting site:** `lnt-strategic-intel`.
+- **Firestore collection:** `intel_alerts`.
+- Deploys via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ## Data provenance
 
-All FY2025-26 figures/facts pre-loaded into the Snapshot tab are sourced from L&T's Integrated Annual Report 2025-26 (public, [investors.larsentoubro.com](https://investors.larsentoubro.com/Annual-Reports-Archives.aspx)), with page numbers cited inline. AI-generated alerts are clearly separated and should be verified before circulating.
+All FY2025-26 figures pre-loaded into Executive Overview / L&T Group / Sector Intelligence are sourced from L&T's Integrated Annual Report 2025-26 (public, [investors.larsentoubro.com](https://investors.larsentoubro.com/Annual-Reports-Archives.aspx)), with page numbers cited inline. AI-generated alerts should be verified before circulating.
 
 ---
 <sub>IIM Lucknow MBA Internship · L&T Group Central Strategy Department · Internal use only</sub>

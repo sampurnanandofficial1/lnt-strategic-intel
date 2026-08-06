@@ -18,7 +18,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>L&T CMMB · Strategic Intelligence &amp; Alerts</title>
+<title>L&T Strategic Intelligence Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -349,10 +349,10 @@ te(360deg)}}
 </style>
 
 <style>
-/* ── INTEL-SPECIFIC ADDITIONS ─────────────────────────────── */
 .org-col{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:14px}
 .org-col-title{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:#1B3A6B;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #E2E8F0}
-.org-ic{background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:7px;font-size:11px}
+.org-ic{background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:8px 10px;margin-bottom:7px;font-size:11px;cursor:pointer;transition:all .15s}
+.org-ic:hover{border-color:#93C5FD;box-shadow:0 2px 8px rgba(37,99,235,.12)}
 .org-ic.hl{border-color:#F59E0B;background:linear-gradient(135deg,#FFFBEB,#FFFFFF);box-shadow:0 0 0 1px rgba(245,158,11,.25)}
 .org-ic-name{font-weight:700;color:#1E293B;margin-bottom:2px}
 .org-ic-head{font-size:10px;color:#64748B}
@@ -371,6 +371,7 @@ te(360deg)}}
 .src-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#60A5FA;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:20px;text-decoration:none;font-weight:600}
 .src-tag:hover{text-decoration:underline}
 .pverif{font-size:9.5px;color:#B45309;background:#FFFBEB;border:1px solid #FDE68A;padding:2px 8px;border-radius:20px;font-weight:600}
+.vreq{display:inline-block;font-size:9.5px;color:#7C2D12;background:#FFF7ED;border:1px dashed #FDBA74;padding:4px 10px;border-radius:6px;font-weight:600}
 
 .sev-badge{font-size:9.5px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
 .sev-critical{background:rgba(220,38,38,.12);color:#DC2626;border:1px solid rgba(220,38,38,.3)}
@@ -390,6 +391,7 @@ te(360deg)}}
 .atag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:#F1F5F9;color:#475569;border:1px solid #E2E8F0}
 .atag.ic{background:#EFF6FF;color:#1B3A6B;border-color:#BFDBFE}
 .atag.sector{background:#F0FDFA;color:#0F766E;border-color:#99F6E4}
+.atag.type{background:#FAF5FF;color:#7E22CE;border-color:#E9D5FF}
 .alert-action{background:#F8FAFC;border-left:3px solid #1B3A6B;border-radius:0 8px 8px 0;padding:9px 12px;font-size:11.5px;color:#475569;line-height:1.6}
 .alert-action strong{color:#1E293B}
 .alert-empty{text-align:center;padding:50px 20px;color:#94A3B8}
@@ -406,9 +408,56 @@ te(360deg)}}
 .sn-t{font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:#fff}
 .sn-s{font-size:10px;color:rgba(255,255,255,.5)}
 .sn-right{display:flex;align-items:center;gap:10px}
-.sn-link{color:rgba(255,255,255,.65);text-decoration:none;font-size:11px;font-weight:600;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.sn-link{color:rgba(255,255,255,.65);text-decoration:none;font-size:11px;font-weight:600;padding:6px 12px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer}
 .sn-link:hover{color:#fff;background:rgba(255,255,255,.12)}
-.sn-logout{cursor:pointer}
+
+/* Search Everything */
+.gsearch-box{position:relative;max-width:560px;margin:0 auto 20px}
+.gsearch-input{width:100%;padding:14px 18px 14px 44px;border:2px solid #E2E8F0;border-radius:12px;font-size:13.5px;outline:none;font-family:'Inter',sans-serif}
+.gsearch-input:focus{border-color:#1B3A6B}
+.gsearch-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#94A3B8}
+.gs-result{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.gs-result:hover{border-color:#93C5FD;box-shadow:0 2px 8px rgba(37,99,235,.1)}
+.gs-result-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:5px}
+.gs-t-ic{background:#EFF6FF;color:#1B3A6B}
+.gs-t-alert{background:#FEF2F2;color:#DC2626}
+.gs-t-sector{background:#F0FDFA;color:#0F766E}
+.gs-result-title{font-weight:700;font-size:12.5px;color:#1E293B;margin-bottom:3px}
+.gs-result-sub{font-size:11px;color:#64748B;line-height:1.5}
+
+/* AI Copilot */
+.copilot-wrap{max-width:820px;margin:0 auto}
+.copilot-examples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.cp-ex{font-size:11px;background:#F1F5F9;border:1px solid #E2E8F0;color:#475569;padding:7px 13px;border-radius:20px;cursor:pointer;transition:all .15s}
+.cp-ex:hover{background:#EFF6FF;border-color:#BFDBFE;color:#1B3A6B}
+.cp-thread{min-height:200px;margin-bottom:16px}
+.cp-msg{margin-bottom:16px;display:flex;gap:10px}
+.cp-msg.user{flex-direction:row-reverse}
+.cp-bubble{max-width:78%;padding:12px 15px;border-radius:12px;font-size:12.5px;line-height:1.7}
+.cp-msg.user .cp-bubble{background:#1B3A6B;color:#fff;border-bottom-right-radius:3px}
+.cp-msg.ai .cp-bubble{background:#F8FAFC;border:1px solid #E2E8F0;color:#334155;border-bottom-left-radius:3px}
+.cp-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.cp-msg.user .cp-avatar{background:#E2E8F0}
+.cp-msg.ai .cp-avatar{background:linear-gradient(135deg,#2563EB,#7C3AED)}
+.cp-input-row{display:flex;gap:10px}
+.cp-input{flex:1;padding:12px 16px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:12.5px;outline:none;font-family:'Inter',sans-serif}
+.cp-input:focus{border-color:#1B3A6B}
+
+.mod-req{background:#fff;border:1.5px dashed #CBD5E1;border-radius:12px;padding:26px;text-align:center;color:#94A3B8}
+.mod-req i{font-size:26px;margin-bottom:10px;display:block}
+.mod-req-t{font-weight:700;color:#64748B;margin-bottom:6px;font-size:13px}
+.mod-req-d{font-size:11.5px;line-height:1.7;max-width:480px;margin:0 auto}
+
+.swot-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.swot-box{border-radius:10px;padding:16px}
+.swot-box.s{background:#F0FDF4;border:1px solid #BBF7D0}
+.swot-box.w{background:#FEF2F2;border:1px solid #FECACA}
+.swot-box.o{background:#EFF6FF;border:1px solid #BFDBFE}
+.swot-box.t{background:#FFF7ED;border:1px solid #FED7AA}
+.swot-box-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;margin-bottom:10px}
+.swot-item{font-size:11px;color:#334155;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.swot-item:last-child{border-bottom:none}
+.swot-empty{font-size:11px;color:#94A3B8;font-style:italic}
 </style>
 </head>
 <body>
@@ -417,33 +466,37 @@ te(360deg)}}
   <div class="sn-brand">
     <div class="sn-badge">🧠</div>
     <div>
-      <div class="sn-t">L&T Strategic Intelligence</div>
-      <div class="sn-s">CMMB · Independent Company Alert System</div>
+      <div class="sn-t">L&T Strategic Intelligence Platform</div>
+      <div class="sn-s">Central Strategy Department · Group-wide Intelligence</div>
     </div>
   </div>
   <div class="sn-right">
-    <div class="un-live" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:3px 11px;display:flex;align-items:center;gap:6px">
+    <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:20px;padding:3px 11px;display:flex;align-items:center;gap:6px">
       <div class="un-live-dot"></div><span class="un-live-txt">Live</span>
     </div>
-    <a class="sn-link" href="https://lntcmmb-dashboards.web.app" target="_blank">🏗️ CMMB Dashboards ↗</a>
-    <a class="sn-link sn-logout" onclick="logout()">⏻ Logout</a>
+    <a class="sn-link" onclick="logout()">⏻ Logout</a>
   </div>
 </nav>
 
-<div id="tabs">
-  <button class="tab active" data-tab="snapshot" onclick="switchTab(this)"><i class="fa fa-building"></i> L&T Snapshot</button>
-  <button class="tab" data-tab="upload" onclick="switchTab(this)"><i class="fa fa-file-import"></i> Document Intelligence</button>
-  <button class="tab" data-tab="alerts" onclick="switchTab(this)"><i class="fa fa-bell"></i> Alerts Feed <span id="alert-count-badge" class="card-badge" style="margin-left:4px;display:none">0</span></button>
+<div id="tabs" style="flex-wrap:wrap">
+  <button class="tab active" data-tab="overview" onclick="switchTab(this)"><i class="fa fa-chart-line"></i> Executive Overview</button>
+  <button class="tab" data-tab="group" onclick="switchTab(this)"><i class="fa fa-sitemap"></i> L&T Group &amp; ICs</button>
+  <button class="tab" data-tab="sector" onclick="switchTab(this)"><i class="fa fa-industry"></i> Sector Intelligence</button>
+  <button class="tab" data-tab="news" onclick="switchTab(this)"><i class="fa fa-file-import"></i> News &amp; Document Intel</button>
+  <button class="tab" data-tab="alerts" onclick="switchTab(this)"><i class="fa fa-bell"></i> Strategic Alerts <span id="alert-count-badge" class="card-badge" style="margin-left:4px;display:none">0</span></button>
+  <button class="tab" data-tab="swot" onclick="switchTab(this)"><i class="fa fa-chess-board"></i> SWOT Evolution</button>
+  <button class="tab" data-tab="search" onclick="switchTab(this)"><i class="fa fa-magnifying-glass"></i> Search Everything</button>
+  <button class="tab" data-tab="copilot" onclick="switchTab(this)"><i class="fa fa-robot"></i> AI Copilot</button>
+  <button class="tab" data-tab="verify" onclick="switchTab(this)"><i class="fa fa-shield-halved"></i> Source Verification</button>
 </div>
 
-<!-- ═══════════════════ TAB 1 — L&T SNAPSHOT ═══════════════════ -->
-<div class="section active" id="sec-snapshot">
-
+<!-- ═══════════════ EXECUTIVE OVERVIEW ═══════════════ -->
+<div class="section active" id="sec-overview">
   <div class="lakshya-banner">
     <div class="lakshya-l">
       <div class="lakshya-tag">Strategic Plan Update · FY2025-26</div>
       <div class="lakshya-title">Lakshya 2026 → Lakshya 2031</div>
-      <div class="lakshya-desc">L&T has embarked on its next 5-year strategic growth plan, <strong>Lakshya 2031</strong>, building on Lakshya 2026 — aimed at greater agility, digital adoption across core verticals, improved profitability and continued incubation of new-age businesses.
+      <div class="lakshya-desc">L&T has embarked on its next 5-year strategic growth plan, <strong>Lakshya 2031</strong>, building on Lakshya 2026.
       <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank" style="color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);margin-left:6px"><i class="fa fa-external-link"></i> IAR FY25-26, p.5</a></div>
     </div>
     <div class="lakshya-arrow">
@@ -453,70 +506,71 @@ te(360deg)}}
     </div>
   </div>
 
-  <div class="g4 gap-top" style="margin-bottom:20px">
-    <div class="kpi kpi-accent">
-      <div class="kpi-icon">📦</div>
-      <div class="kpi-val">₹1,53,680<span class="unit">cr</span></div>
-      <div class="kpi-label">L&T Standalone Revenue FY26 <span style="color:#10B981">▲8%</span></div>
-    </div>
-    <div class="kpi kpi-gold">
-      <div class="kpi-icon">📈</div>
-      <div class="kpi-val">₹6,13,235<span class="unit">cr</span></div>
-      <div class="kpi-label">Order Book FY26 <span style="color:#10B981">▲30%</span></div>
-    </div>
-    <div class="kpi kpi-purple">
-      <div class="kpi-icon">🏗️</div>
-      <div class="kpi-val">₹4,687<span class="unit">cr</span></div>
-      <div class="kpi-label">"Others" Segment Revenue (incl. CMM) <span style="color:#10B981">▲1.4%</span></div>
-    </div>
-    <div class="kpi kpi-green">
-      <div class="kpi-icon">🌍</div>
-      <div class="kpi-val">43%</div>
-      <div class="kpi-label">Order Book — Share International</div>
-    </div>
+  <div class="g4 gap-top" style="margin-bottom:8px">
+    <div class="kpi kpi-accent"><div class="kpi-icon">📦</div><div class="kpi-val">₹1,53,680<span class="unit">cr</span></div><div class="kpi-label">Standalone Revenue FY26 <span style="color:#10B981">▲8%</span></div></div>
+    <div class="kpi kpi-gold"><div class="kpi-icon">📈</div><div class="kpi-val">₹6,13,235<span class="unit">cr</span></div><div class="kpi-label">Order Book FY26 <span style="color:#10B981">▲30%</span></div></div>
+    <div class="kpi kpi-purple"><div class="kpi-icon">🌍</div><div class="kpi-val">43%</div><div class="kpi-label">Order Book — International Share</div></div>
+    <div class="kpi kpi-green"><div class="kpi-icon">🔔</div><div class="kpi-val" id="ov-alert-count">0</div><div class="kpi-label">Active Strategic Alerts (this platform)</div></div>
   </div>
-  <div style="font-size:10px;color:#94A3B8;margin:-14px 0 20px 2px">Source: <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank">L&T IAR FY25-26, p.46, p.547</a></div>
+  <div style="font-size:10px;color:#94A3B8;margin:-2px 0 20px 2px">Source: <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank">L&T IAR FY25-26, p.46</a></div>
 
   <div class="card g-full" style="margin-bottom:20px">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-sitemap"></i> Group Business Structure — Independent Companies (as disclosed in IAR FY25-26)</div>
-      <span class="card-badge">Source: p.18–19</span>
-    </div>
+    <div class="card-head"><div class="card-title"><i class="fa fa-route"></i> Platform Storyboard</div><span class="card-badge">Click any step to jump there</span></div>
     <div class="card-body">
-      <div class="g4" id="org-grid" style="align-items:start"></div>
+      <div class="g4">
+        <div class="story-step" onclick="jumpTab('group')"><div class="ss-n">1</div><div class="ss-t">Group Structure</div></div>
+        <div class="story-step" onclick="jumpTab('sector')"><div class="ss-n">2</div><div class="ss-t">Sector Deep-Dive</div></div>
+        <div class="story-step" onclick="jumpTab('news')"><div class="ss-n">3</div><div class="ss-t">Ingest News/Reports</div></div>
+        <div class="story-step" onclick="jumpTab('alerts')"><div class="ss-n">4</div><div class="ss-t">Act on Alerts</div></div>
+      </div>
     </div>
   </div>
 
+  <div class="card g-full">
+    <div class="card-head"><div class="card-title"><i class="fa fa-bell"></i> Most Recent Alerts</div><span class="card-badge" onclick="jumpTab('alerts')" style="cursor:pointer">View all →</span></div>
+    <div class="card-body"><div id="ov-recent-alerts"></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ L&T GROUP & INDEPENDENT COMPANIES ═══════════════ -->
+<div class="section" id="sec-group">
   <div class="card g-full" style="margin-bottom:20px">
     <div class="card-head">
-      <div class="card-title"><i class="fa fa-tractor"></i> Construction & Mining Machinery (CMM) Business Profile</div>
-      <span class="card-badge">Your coverage area</span>
+      <div class="card-title"><i class="fa fa-sitemap"></i> Group Business Structure — Independent Companies</div>
+      <span class="card-badge">Source: IAR FY25-26, p.18–19 · click a company for its profile</span>
     </div>
+    <div class="card-body"><div class="g4" id="org-grid" style="align-items:start"></div></div>
+  </div>
+
+  <div class="card g-full" id="ic-profile-card" style="display:none;margin-bottom:20px">
+    <div class="card-head"><div class="card-title" id="ic-profile-title"><i class="fa fa-building"></i></div><span class="card-badge" onclick="document.getElementById('ic-profile-card').style.display='none'" style="cursor:pointer">✕ Close</span></div>
+    <div class="card-body" id="ic-profile-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SECTOR INTELLIGENCE ═══════════════ -->
+<div class="section" id="sec-sector">
+  <div class="card g-full" style="margin-bottom:20px">
+    <div class="card-head"><div class="card-title"><i class="fa fa-tractor"></i> Construction &amp; Mining Machinery — Sector Deep Dive</div><span class="card-badge">Depth matches internship scope</span></div>
     <div class="card-body">
       <div class="gcol-6040">
         <div>
-          <div class="pat" style="margin-bottom:12px">
-            <div class="pat-num">Structure</div>
-            <div class="pat-body">Others segment → Construction Equipment & Industrial Products Design & Development (CE&amp;IPDD) → <strong>Construction &amp; Mining Machinery (CMM) division</strong>. Distributes Komatsu hydraulic excavators/dump trucks (mfd. by Komatsu India Pvt. Ltd.) plus surface miners, crushing solutions, apron feeders.
-            <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.154</a></div>
-          </div>
-          <div class="pat" style="margin-bottom:12px">
-            <div class="pat-num">FY26 Highlights</div>
-            <div class="pat-body">5,000th Komatsu PC210LC/PC210-10M0 sold · 1,000th PC205 · 1,000th D85 dozer · launched PC225LC-10M0 (20T multi-model strategy) &amp; PC30MR-3 mini-excavator · all-women team commissioned 100T HD785 dump truck · Tata Steel SRM Partner of the Year 2025.
-            <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.157</a></div>
-          </div>
-          <div class="pat hl">
-            <div class="pat-num">Management Outlook (FY27+)</div>
-            <div class="pat-body">National Infrastructure Pipeline + PM Gati Shakti expected to drive demand; coal retains central role in energy mix supporting mining equipment demand; spares/services focus on long-term contracts for market share gains.
-            <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.158</a></div>
-          </div>
+          <div class="pat" style="margin-bottom:12px"><div class="pat-num">Structure</div>
+          <div class="pat-body">Others segment → CE&amp;IPDD → Construction &amp; Mining Machinery (CMM) division. Distributes Komatsu hydraulic excavators/dump trucks, surface miners, crushing solutions, apron feeders.
+          <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.154</a></div></div>
+          <div class="pat" style="margin-bottom:12px"><div class="pat-num">FY26 Demand Drivers</div>
+          <div class="pat-body">National Infrastructure Pipeline + PM Gati Shakti; coal retains central role in energy mix supporting mining equipment demand; steel &amp; cement grew &gt;9% YoY.
+          <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.155, p.158</a></div></div>
+          <div class="pat hl"><div class="pat-num">FY26 Achievements</div>
+          <div class="pat-body">5,000th Komatsu PC210LC/PC210-10M0 sold · 1,000th PC205 · 1,000th D85 dozer · launched PC225LC-10M0 &amp; PC30MR-3 · Tata Steel SRM Partner of the Year 2025.
+          <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.157</a></div></div>
         </div>
         <div>
           <div class="pverif" style="display:block;margin-bottom:10px;text-align:center">⚠ Leadership Transition — Verification Recommended</div>
-          <div class="org-ic hl" style="margin-bottom:14px">
+          <div class="org-ic hl" style="margin-bottom:14px;cursor:default">
             <div class="org-ic-name">Arvind K. Garg</div>
             <div class="org-ic-head">Fmr. SVP &amp; Head, CMM + Industrial Machinery Business</div>
-            <div class="org-ic-sub">Superannuated w.e.f. July 1, 2025. Successor not named in the org chart on p.18–19 (CMM rolls up under Heavy Engineering &amp; Manufacturing, Anil V. Parab). Recommend confirming current IC Head with Ankur Kabra / Shivendu Shekhar Rathore.
+            <div class="org-ic-sub">Superannuated w.e.f. July 1, 2025. No successor named in the FY26 org chart.
             <a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank"><i class="fa fa-external-link"></i> p.438</a></div>
           </div>
           <div class="ch h200"><canvas id="chartOthers"></canvas></div>
@@ -526,11 +580,20 @@ te(360deg)}}
     </div>
   </div>
 
+  <div class="card g-full">
+    <div class="card-head"><div class="card-title"><i class="fa fa-layer-group"></i> Other Sectors</div></div>
+    <div class="card-body">
+      <div class="mod-req">
+        <i class="fa fa-triangle-exclamation"></i>
+        <div class="mod-req-t">Verification Required — Not Yet Populated</div>
+        <div class="mod-req-d">Infrastructure, Energy, Hi-Tech Manufacturing (ex-CMM), IT &amp; Technology Services, Real Estate and Financial Services sector profiles require dedicated primary research per sector (industry size, growth, competitor landscape, regulatory tracking) — deliberately not fabricated here. Tell me which sector to build next and I'll extract it from the Annual Report + public sources the same way CMM was built.</div>
+      </div>
+    </div>
+  </div>
 </div>
 
-<!-- ═══════════════════ TAB 2 — DOCUMENT INTELLIGENCE ═══════════════════ -->
-<div class="section" id="sec-upload">
-
+<!-- ═══════════════ NEWS & DOCUMENT INTELLIGENCE ═══════════════ -->
+<div class="section" id="sec-news">
   <div class="ai-status-bar" id="ai-status-bar" style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:9px 14px;display:flex;align-items:center;gap:10px;margin-bottom:16px">
     <div class="ai-dot disconnected" id="ai-dot" style="width:8px;height:8px;border-radius:50%;background:#DC2626"></div>
     <span id="ai-status-text" style="color:#92400E;font-weight:600;font-size:12px">Claude AI not connected</span>
@@ -540,20 +603,17 @@ te(360deg)}}
   <div class="ai-modal-overlay" id="ai-modal-overlay" onclick="if(event.target===this)closeAIConfig()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:5000;align-items:center;justify-content:center">
     <div class="ai-modal" style="background:#fff;border-radius:14px;padding:26px;width:420px;box-shadow:0 20px 60px rgba(0,0,0,.4)">
       <h3 style="font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:10px">🤖 Connect Claude AI</h3>
-      <p style="font-size:11.5px;color:#64748B;line-height:1.6;margin-bottom:12px">Enter your Anthropic API key. Saved locally in your browser — sent only to api.anthropic.com. Used to classify uploaded news/reports against L&T's IC and sector structure.</p>
+      <p style="font-size:11.5px;color:#64748B;line-height:1.6;margin-bottom:12px">Enter your Anthropic API key. Saved locally in your browser — sent only to api.anthropic.com. Powers document classification and the AI Copilot.</p>
       <input class="ai-key-input" id="ai-key-input" type="password" placeholder="sk-ant-api03-..." style="width:100%;padding:9px 12px;border:1.5px solid #CBD5E1;border-radius:7px;font-size:12px;margin-bottom:8px">
       <div id="ai-key-status" style="font-size:11px;margin-top:2px;min-height:16px"></div>
-      <button class="ai-save-btn" onclick="saveAPIKey()" style="width:100%;padding:10px;background:var(--navy);color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;margin-top:8px">💾 Save &amp; Connect</button>
-      <div class="ai-links" style="text-align:center;font-size:10.5px;color:#94A3B8;margin-top:10px">Don't have a key? <a href="https://console.anthropic.com/api-keys" target="_blank" style="color:#2563EB">Get one at console.anthropic.com →</a></div>
+      <button onclick="saveAPIKey()" style="width:100%;padding:10px;background:var(--navy);color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;margin-top:8px">💾 Save &amp; Connect</button>
+      <div style="text-align:center;font-size:10.5px;color:#94A3B8;margin-top:10px">Don't have a key? <a href="https://console.anthropic.com/api-keys" target="_blank" style="color:#2563EB">Get one at console.anthropic.com →</a></div>
       <button onclick="closeAIConfig()" style="width:100%;padding:8px;background:transparent;border:none;color:#94A3B8;font-size:11px;margin-top:6px;cursor:pointer">Cancel</button>
     </div>
   </div>
 
   <div class="card g-full" style="margin-bottom:20px">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-file-import"></i> Upload News / Report / Article</div>
-      <span class="card-badge">Paste text · classification is AI-assisted, verify before acting</span>
-    </div>
+    <div class="card-head"><div class="card-title"><i class="fa fa-file-import"></i> Upload News / Report / Article</div><span class="card-badge">Paste text · AI-assisted, verify before acting</span></div>
     <div class="card-body">
       <label class="up-field-label">Source (publication, report name, or URL)</label>
       <input id="src-name" style="width:100%;padding:9px 12px;border:1.5px solid #CBD5E1;border-radius:7px;font-size:12px;margin-bottom:14px" placeholder="e.g. Economic Times, ICEMA Q1 report, mint.com/article-url">
@@ -566,40 +626,95 @@ te(360deg)}}
       <div id="classify-result" style="margin-top:16px"></div>
     </div>
   </div>
-
 </div>
 
-<!-- ═══════════════════ TAB 3 — ALERTS FEED ═══════════════════ -->
+<!-- ═══════════════ STRATEGIC ALERTS ═══════════════ -->
 <div class="section" id="sec-alerts">
   <div id="filterbar" style="margin-bottom:0">
     <span class="flabel">Severity</span>
     <select class="fsel" id="filter-severity" onchange="renderAlerts()">
-      <option value="all">All</option>
-      <option value="Critical">Critical</option>
-      <option value="High">High</option>
-      <option value="Medium">Medium</option>
-      <option value="Low">Low</option>
+      <option value="all">All</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option>
     </select>
     <div class="fdivider"></div>
     <span class="flabel">IC / Sector</span>
-    <select class="fsel" id="filter-ic" onchange="renderAlerts()">
-      <option value="all">All</option>
-    </select>
+    <select class="fsel" id="filter-ic" onchange="renderAlerts()"><option value="all">All</option></select>
     <div class="fstat" style="margin-left:auto">Showing <strong id="alert-shown-count">0</strong> of <strong id="alert-total-count">0</strong> alerts</div>
   </div>
   <div style="padding-top:16px" id="alerts-list"></div>
 </div>
 
+<!-- ═══════════════ SWOT EVOLUTION ═══════════════ -->
+<div class="section" id="sec-swot">
+  <div class="card g-full" style="margin-bottom:20px">
+    <div class="card-head"><div class="card-title"><i class="fa fa-chess-board"></i> SWOT Evolution — Auto-Built from Ingested Alerts</div><span class="card-badge">Updates as you add documents in News &amp; Document Intel</span></div>
+    <div class="card-body">
+      <div class="swot-grid" id="swot-grid"></div>
+    </div>
+  </div>
+  <div class="card g-full">
+    <div class="card-head"><div class="card-title"><i class="fa fa-clock-rotate-left"></i> Alert Volume Over Time</div></div>
+    <div class="card-body"><div class="ch h200"><canvas id="chartSwotTrend"></canvas></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════ SEARCH EVERYTHING ═══════════════ -->
+<div class="section" id="sec-search">
+  <div class="gsearch-box">
+    <i class="fa fa-magnifying-glass gsearch-icon"></i>
+    <input class="gsearch-input" id="gsearch-input" placeholder="Search Independent Companies, sectors, alerts..." oninput="runGlobalSearch()">
+  </div>
+  <div id="gsearch-results" style="max-width:640px;margin:0 auto"></div>
+</div>
+
+<!-- ═══════════════ AI COPILOT ═══════════════ -->
+<div class="section" id="sec-copilot">
+  <div class="copilot-wrap">
+    <div class="copilot-examples" id="cp-examples"></div>
+    <div class="cp-thread" id="cp-thread"></div>
+    <div class="cp-input-row">
+      <input class="cp-input" id="cp-input" placeholder="Ask about L&T's ICs, sectors, or recent alerts..." onkeydown="if(event.key==='Enter')sendCopilotMsg()">
+      <button class="gen-btn" style="padding:0 22px" onclick="sendCopilotMsg()" id="cp-send-btn"><i class="fa fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SOURCE VERIFICATION ═══════════════ -->
+<div class="section" id="sec-verify">
+  <div class="card g-full" style="margin-bottom:20px">
+    <div class="card-head"><div class="card-title"><i class="fa fa-shield-halved"></i> Sourcing &amp; Verification Policy</div></div>
+    <div class="card-body">
+      <div class="pat" style="margin-bottom:10px"><div class="pat-num">Pre-loaded data (Executive Overview, L&amp;T Group, Sector Intelligence)</div>
+      <div class="pat-body">Sourced exclusively from L&amp;T's public FY2025-26 Integrated Annual Report. Every figure carries an inline page-number citation linking to L&amp;T's official Investor Relations archive.</div></div>
+      <div class="pat" style="margin-bottom:10px"><div class="pat-num">AI-generated content (News Intel, Alerts, SWOT, Copilot)</div>
+      <div class="pat-body">Produced by Claude from the text you paste in. Classification quality depends on source-text quality — always verify against the original article before circulating internally.</div></div>
+      <div class="pat"><div class="pat-num">Unverifiable data points</div>
+      <div class="pat-body">Explicitly marked <span class="vreq">Verification Required</span> rather than estimated or fabricated — e.g. CMM-specific revenue is not separately disclosed in the Annual Report (bundled into the "Others" segment).</div></div>
+    </div>
+  </div>
+  <div class="card g-full">
+    <div class="card-head"><div class="card-title"><i class="fa fa-book"></i> Primary Source Log</div></div>
+    <div class="card-body">
+      <table class="oem-tbl">
+        <thead><tr><th>Source</th><th>Used For</th><th>Link</th></tr></thead>
+        <tbody>
+          <tr><td>L&amp;T Integrated Annual Report FY2025-26</td><td>Group structure, Lakshya 2031, CMM profile, financials</td><td><a class="src-tag" href="https://investors.larsentoubro.com/Annual-Reports-Archives.aspx" target="_blank">Investor Archive ↗</a></td></tr>
+          <tr><td>User-submitted news/reports</td><td>Alerts, SWOT Evolution</td><td>Ingested via News &amp; Document Intel tab</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
 <footer>
-  <div class="foot-l"><strong>L&T Strategic Intelligence &amp; Alerts Platform</strong> · IIM Lucknow MBA Internship · Central Strategy Dept. · <strong>Data cut-off: 31 March 2026</strong></div>
-  <div class="foot-r">Internal use only · AI-assisted classification — verify before circulating · v1.0</div>
+  <div class="foot-l"><strong>L&T Strategic Intelligence Platform</strong> · IIM Lucknow MBA Internship · Central Strategy Dept. · <strong>Data cut-off: 31 March 2026</strong></div>
+  <div class="foot-r">Internal use only · AI-assisted classification — verify before circulating · v2.0</div>
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-// ═══════════════════════ FIREBASE INIT (shared L&T CMMB project — new collection, no existing data touched) ═══════════════════════
+// ═══════════════════════ FIREBASE ═══════════════════════
 firebase.initializeApp({
   apiKey: ["AIzaSyCrcS1AubRG9OAk","Ow859JRS-Xe6hcHaFjQ"].join(""),
   authDomain: "lntcmmb-intelligence1.firebaseapp.com",
@@ -609,9 +724,9 @@ firebase.initializeApp({
   appId: "1:545865404172:web:dea2bd3d7b76d92cd4c329"
 });
 const db = firebase.firestore();
-const ALERTS_COLLECTION = "intel_alerts"; // dedicated collection — does not touch tiv/contracts/used-equipment/pitch data
+const ALERTS_COLLECTION = "intel_alerts";
 
-// ═══════════════════════ GROUP STRUCTURE DATA (L&T IAR FY25-26, p.18-19) ═══════════════════════
+// ═══════════════════════ ORG DATA (L&T IAR FY25-26, p.18-19) ═══════════════════════
 const ORG_STRUCTURE = {
   "Infrastructure & Construction": {head:"S. V. Desai", ics:[
     {n:"Heavy Civil Infrastructure", h:"Koneru Bhavani"},
@@ -631,21 +746,20 @@ const ORG_STRUCTURE = {
   ]},
   "Hi-Tech Manufacturing": {head:"", ics:[
     {n:"Heavy Engineering & Manufacturing", h:"Anil V. Parab"},
-    {n:"Construction, Mining & Machinery", h:"Falgun Chokshi", sub:"Incl. L&T Valves, Rubber Processing Machinery, L&T Construction Equipment, L&T Special Steels & Heavy Forgings", hl:true},
+    {n:"Construction, Mining & Machinery", h:"Falgun Chokshi", sub:"Incl. L&T Valves, Rubber Processing Machinery, L&T Construction Equipment, L&T Special Steels & Heavy Forgings", hl:true, deep:true},
     {n:"Precision Engineering & Systems", h:"Arun Ramchandani"}
   ]},
-  "IT & Technology Services / Other Businesses": {head:"", ics:[
+  "IT & Other Businesses": {head:"", ics:[
     {n:"LTIMindtree (LTM)", h:"Venu Lambu"},
     {n:"L&T Technology Services", h:"Amit Chadha"},
     {n:"Digital Services & E-Commerce Platforms", h:""},
-    {n:"L&T-SuFin / L&T EduTech / L&T Vyoma / L&T Semiconductor Technologies", h:""},
+    {n:"L&T-SuFin / EduTech / Vyoma / Semiconductor Technologies", h:""},
     {n:"Hyderabad Metro", h:"K. V. B. Reddy"},
     {n:"Nabha Power", h:"Rajesh Kumar"},
     {n:"L&T Realty", h:"Anupam Kumar"},
     {n:"L&T Finance", h:"Sudipta Roy"}
   ]}
 };
-
 const ALL_IC_NAMES = Object.values(ORG_STRUCTURE).flatMap(g=>g.ics.map(i=>i.n));
 const SECTOR_LIST = ["Infrastructure","Energy & Hydrocarbon","Hi-Tech Manufacturing","Construction & Mining Equipment",
   "IT & Technology Services","Real Estate","Financial Services","Power & Renewables","Defence & Precision Engineering"];
@@ -656,12 +770,33 @@ function renderOrgGrid(){
     <div class="org-col">
       <div class="org-col-title">${grpName}${grp.head?' <span style="color:#94A3B8;font-weight:500">· '+grp.head+'</span>':''}</div>
       ${grp.ics.map(ic=>`
-        <div class="org-ic ${ic.hl?'hl':''}">
+        <div class="org-ic ${ic.hl?'hl':''}" onclick='openICProfile(${JSON.stringify(ic).replace(/'/g,"&#39;")})'>
           <div class="org-ic-name">${ic.n}</div>
           ${ic.h?`<div class="org-ic-head">${ic.h}</div>`:''}
           ${ic.sub?`<div class="org-ic-sub">${ic.sub}</div>`:''}
         </div>`).join('')}
     </div>`).join('');
+}
+
+function openICProfile(ic){
+  const card = document.getElementById('ic-profile-card');
+  document.getElementById('ic-profile-title').innerHTML = `<i class="fa fa-building"></i> ${ic.n}`;
+  const body = document.getElementById('ic-profile-body');
+  if(ic.deep){
+    body.innerHTML = `<p style="font-size:12px;color:#475569;margin-bottom:10px">This is your internship's deep-dive IC. Full profile is in the <strong>Sector Intelligence</strong> tab.</p>
+    <button class="ubtn" onclick="jumpTab('sector')">Open Sector Intelligence →</button>`;
+  } else {
+    body.innerHTML = `
+      <div class="mod-req" style="text-align:left;display:flex;gap:14px;align-items:flex-start">
+        <i class="fa fa-triangle-exclamation" style="margin:0;color:#F59E0B"></i>
+        <div>
+          <div class="mod-req-t" style="margin-bottom:4px">Verification Required — Full Profile Not Yet Built</div>
+          <div class="mod-req-d" style="margin:0;text-align:left">Head: <strong>${ic.h||'Not disclosed at this level in IAR FY25-26'}</strong>. Business description, financials, strategy, and risk profile for this IC require dedicated extraction — not fabricated here. Ask me to build this IC's profile next and I'll pull it from the Annual Report + public sources the same way CMM was built.</div>
+        </div>
+      </div>`;
+  }
+  card.style.display='block';
+  card.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
 function renderOthersChart(){
@@ -683,7 +818,11 @@ function switchTab(btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+btn.dataset.tab).classList.add('active');
 }
-
+function jumpTab(name){
+  const btn = document.querySelector(`.tab[data-tab="${name}"]`);
+  if(btn) switchTab(btn);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 function logout(){
   localStorage.removeItem('ltintel_auth_v1');
   window.location.replace('login.html');
@@ -713,7 +852,7 @@ function updateAIStatus(){
   }
 }
 
-// ═══════════════════════ DOCUMENT CLASSIFICATION (Claude API) ═══════════════════════
+// ═══════════════════════ NEWS/DOCUMENT CLASSIFICATION ═══════════════════════
 function buildClassifySystemPrompt(){
   return `You are a corporate intelligence analyst for Larsen & Toubro's Central Strategy Department. Classify uploaded news/reports/articles for impact on L&T Group.
 
@@ -727,15 +866,17 @@ Rules:
 - Only map to ICs/sectors genuinely relevant to the content — do not force-fit.
 - Never suggest changes to Komatsu's product portfolio (L&T is distributor only — Sales, Services, Parts).
 - Frame findings objectively; do not editorialize.
-- If information is unverifiable or speculative, note that explicitly in your summary.
-- Respond with ONLY valid JSON, no markdown fences, no preamble, in this exact shape:
+- If information is unverifiable or speculative, note that explicitly.
+- Respond with ONLY valid JSON, no markdown fences, no preamble:
 {
   "title": "short headline, under 12 words",
   "summary": "2-3 sentence neutral summary of what happened and why it matters to L&T",
-  "affected_ics": ["IC name 1", "IC name 2"],
+  "affected_ics": ["IC name 1"],
   "affected_sectors": ["Sector 1"],
-  "severity": "Critical|High|Medium|Low",
+  "news_type": "Acquisition|Tender|New Project|Capex|Policy|Regulation|Litigation|Technology|Joint Venture|ESG|Macro|Other",
   "sentiment": "Positive|Negative|Neutral",
+  "severity": "Critical|High|Medium|Low",
+  "swot_category": "Strength|Weakness|Opportunity|Threat",
   "recommended_action": "1-2 sentence suggested next step for L&T Central Strategy team"
 }`;
 }
@@ -745,26 +886,20 @@ async function classifyDocument(){
   if(!key){ openAIConfig(); return; }
   const text = document.getElementById('doc-text').value.trim();
   const srcName = document.getElementById('src-name').value.trim() || 'Unspecified source';
-  if(text.length < 40){ 
-    document.getElementById('classify-result').innerHTML = '<div class="alert-action">⚠ Please paste more article text (at least a few sentences) before analyzing.</div>';
+  if(text.length < 40){
+    document.getElementById('classify-result').innerHTML = '<div class="alert-action">⚠ Please paste more article text before analyzing.</div>';
     return;
   }
   const btn = document.getElementById('classify-btn');
   btn.disabled = true; btn.innerHTML = '<div class="ai-spinner" style="border-color:rgba(255,255,255,.4);border-top-color:#fff"></div> Analyzing...';
-  document.getElementById('classify-result').innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div> Claude is classifying this document against L&T\\'s IC/sector structure...</div>';
+  document.getElementById('classify-result').innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div> Classifying against L&T\\'s IC/sector structure...</div>';
 
   try{
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method:'POST',
-      headers:{
-        'content-type':'application/json',
-        'x-api-key': key,
-        'anthropic-version':'2023-06-01',
-        'anthropic-dangerous-direct-browser-access':'true'
-      },
+      headers:{'content-type':'application/json','x-api-key': key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body: JSON.stringify({
-        model:'claude-sonnet-4-6',
-        max_tokens:1024,
+        model:'claude-sonnet-4-6', max_tokens:1024,
         system: buildClassifySystemPrompt(),
         messages:[{role:'user', content:`Source: ${srcName}\n\nText:\n${text.slice(0,12000)}`}]
       })
@@ -785,8 +920,10 @@ async function classifyDocument(){
       summary: parsed.summary || '',
       affected_ics: parsed.affected_ics || [],
       affected_sectors: parsed.affected_sectors || [],
+      news_type: parsed.news_type || 'Other',
       severity: parsed.severity || 'Medium',
       sentiment: parsed.sentiment || 'Neutral',
+      swot_category: parsed.swot_category || 'Opportunity',
       recommended_action: parsed.recommended_action || '',
       source: srcName,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -795,15 +932,14 @@ async function classifyDocument(){
 
     document.getElementById('classify-result').innerHTML = `
       <div class="alert-card sev-${alertDoc.severity.toLowerCase()}-b">
-        <div class="alert-head">
-          <div class="alert-title">✅ ${alertDoc.title}</div>
-          <span class="sev-badge sev-${alertDoc.severity.toLowerCase()}">${alertDoc.severity}</span>
-        </div>
-        <div class="alert-meta">Saved to Alerts Feed · Source: ${srcName}</div>
+        <div class="alert-head"><div class="alert-title">✅ ${alertDoc.title}</div><span class="sev-badge sev-${alertDoc.severity.toLowerCase()}">${alertDoc.severity}</span></div>
+        <div class="alert-meta">Saved to Alerts + SWOT Evolution · Source: ${srcName}</div>
         <div class="alert-summary">${alertDoc.summary}</div>
         <div class="alert-tags">
           ${alertDoc.affected_ics.map(x=>`<span class="atag ic">${x}</span>`).join('')}
           ${alertDoc.affected_sectors.map(x=>`<span class="atag sector">${x}</span>`).join('')}
+          <span class="atag type">${alertDoc.news_type}</span>
+          <span class="atag type">SWOT: ${alertDoc.swot_category}</span>
         </div>
         ${alertDoc.recommended_action?`<div class="alert-action"><strong>Recommended action:</strong> ${alertDoc.recommended_action}</div>`:''}
       </div>`;
@@ -815,7 +951,7 @@ async function classifyDocument(){
   }
 }
 
-// ═══════════════════════ ALERTS FEED (Firestore realtime) ═══════════════════════
+// ═══════════════════════ ALERTS FEED ═══════════════════════
 let ALL_ALERTS = [];
 function renderAlerts(){
   const sevFilter = document.getElementById('filter-severity').value;
@@ -823,51 +959,178 @@ function renderAlerts(){
   let list = ALL_ALERTS;
   if(sevFilter!=='all') list = list.filter(a=>a.severity===sevFilter);
   if(icFilter!=='all') list = list.filter(a=> (a.affected_ics||[]).includes(icFilter) || (a.affected_sectors||[]).includes(icFilter));
-
   document.getElementById('alert-shown-count').textContent = list.length;
   document.getElementById('alert-total-count').textContent = ALL_ALERTS.length;
   const badge = document.getElementById('alert-count-badge');
   if(ALL_ALERTS.length){ badge.style.display='inline-block'; badge.textContent = ALL_ALERTS.length; }
+  document.getElementById('ov-alert-count').textContent = ALL_ALERTS.length;
 
   const el = document.getElementById('alerts-list');
   if(!list.length){
-    el.innerHTML = `<div class="alert-empty"><i class="fa fa-inbox"></i>No alerts yet. Upload a document in "Document Intelligence" to generate the first one.</div>`;
-    return;
+    el.innerHTML = `<div class="alert-empty"><i class="fa fa-inbox"></i>No alerts yet. Upload a document in "News & Document Intel" to generate the first one.</div>`;
+  } else {
+    el.innerHTML = list.map(a=>alertCardHTML(a)).join('');
   }
-  el.innerHTML = list.map(a=>`
-    <div class="alert-card sev-${(a.severity||'medium').toLowerCase()}-b">
-      <div class="alert-head">
-        <div class="alert-title">${a.title}</div>
-        <span class="sev-badge sev-${(a.severity||'medium').toLowerCase()}">${a.severity||'Medium'}</span>
-      </div>
-      <div class="alert-meta">${a.source||'Unspecified source'} · ${a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().toLocaleString() : 'Just now'} · Sentiment: ${a.sentiment||'Neutral'}</div>
-      <div class="alert-summary">${a.summary||''}</div>
-      <div class="alert-tags">
-        ${(a.affected_ics||[]).map(x=>`<span class="atag ic">${x}</span>`).join('')}
-        ${(a.affected_sectors||[]).map(x=>`<span class="atag sector">${x}</span>`).join('')}
-      </div>
-      ${a.recommended_action?`<div class="alert-action"><strong>Recommended action:</strong> ${a.recommended_action}</div>`:''}
-    </div>`).join('');
-}
 
+  // overview widget: latest 3
+  const ov = document.getElementById('ov-recent-alerts');
+  if(!ALL_ALERTS.length){
+    ov.innerHTML = `<div class="alert-empty"><i class="fa fa-inbox"></i>No alerts yet.</div>`;
+  } else {
+    ov.innerHTML = ALL_ALERTS.slice(0,3).map(a=>alertCardHTML(a)).join('');
+  }
+}
+function alertCardHTML(a){
+  return `<div class="alert-card sev-${(a.severity||'medium').toLowerCase()}-b">
+    <div class="alert-head"><div class="alert-title">${a.title}</div><span class="sev-badge sev-${(a.severity||'medium').toLowerCase()}">${a.severity||'Medium'}</span></div>
+    <div class="alert-meta">${a.source||'Unspecified source'} · ${a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().toLocaleString() : 'Just now'} · ${a.sentiment||'Neutral'}</div>
+    <div class="alert-summary">${a.summary||''}</div>
+    <div class="alert-tags">
+      ${(a.affected_ics||[]).map(x=>`<span class="atag ic">${x}</span>`).join('')}
+      ${(a.affected_sectors||[]).map(x=>`<span class="atag sector">${x}</span>`).join('')}
+      ${a.news_type?`<span class="atag type">${a.news_type}</span>`:''}
+    </div>
+    ${a.recommended_action?`<div class="alert-action"><strong>Recommended action:</strong> ${a.recommended_action}</div>`:''}
+  </div>`;
+}
 function populateICFilter(){
   const sel = document.getElementById('filter-ic');
   const opts = Array.from(new Set(ALL_ALERTS.flatMap(a=>[...(a.affected_ics||[]),...(a.affected_sectors||[])])));
   sel.innerHTML = '<option value="all">All</option>' + opts.map(o=>`<option value="${o}">${o}</option>`).join('');
 }
 
+// ═══════════════════════ SWOT EVOLUTION ═══════════════════════
+function renderSwot(){
+  const buckets = {Strength:[], Weakness:[], Opportunity:[], Threat:[]};
+  ALL_ALERTS.forEach(a=>{
+    const cat = a.swot_category || (a.sentiment==='Positive'?'Opportunity':a.sentiment==='Negative'?'Threat':'Opportunity');
+    if(buckets[cat]) buckets[cat].push(a);
+  });
+  const cfg = [
+    {k:'Strength', cls:'s', icon:'💪'}, {k:'Weakness', cls:'w', icon:'⚠️'},
+    {k:'Opportunity', cls:'o', icon:'🚀'}, {k:'Threat', cls:'t', icon:'🛡️'}
+  ];
+  document.getElementById('swot-grid').innerHTML = cfg.map(c=>`
+    <div class="swot-box ${c.cls}">
+      <div class="swot-box-title">${c.icon} ${c.k}s (${buckets[c.k].length})</div>
+      ${buckets[c.k].length ? buckets[c.k].slice(0,5).map(a=>`<div class="swot-item">${a.title}</div>`).join('') : '<div class="swot-empty">No alerts classified as '+c.k.toLowerCase()+' yet.</div>'}
+    </div>`).join('');
+
+  // trend chart: alerts per day
+  const byDay = {};
+  ALL_ALERTS.forEach(a=>{
+    const d = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate() : new Date();
+    const key = d.toISOString().slice(0,10);
+    byDay[key] = (byDay[key]||0)+1;
+  });
+  const days = Object.keys(byDay).sort();
+  if(window._swotChart) window._swotChart.destroy();
+  window._swotChart = new Chart(document.getElementById('chartSwotTrend'), {
+    type:'line',
+    data:{labels: days.length?days:['No data yet'], datasets:[{label:'Alerts', data: days.length?days.map(d=>byDay[d]):[0], borderColor:'#1B3A6B', backgroundColor:'rgba(27,58,107,.1)', fill:true, tension:.3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1,font:{size:10}}},x:{ticks:{font:{size:10}}}}}
+  });
+}
+
 db.collection(ALERTS_COLLECTION).orderBy('createdAt','desc').onSnapshot(snap=>{
   ALL_ALERTS = snap.docs.map(d=>({id:d.id, ...d.data()}));
   populateICFilter();
   renderAlerts();
+  renderSwot();
 }, err=>{
   document.getElementById('alerts-list').innerHTML = `<div class="alert-empty"><i class="fa fa-triangle-exclamation"></i>Could not load alerts: ${err.message}</div>`;
 });
+
+// ═══════════════════════ SEARCH EVERYTHING ═══════════════════════
+function runGlobalSearch(){
+  const q = document.getElementById('gsearch-input').value.trim().toLowerCase();
+  const el = document.getElementById('gsearch-results');
+  if(q.length < 2){ el.innerHTML=''; return; }
+  const results = [];
+  Object.entries(ORG_STRUCTURE).forEach(([grp,g])=>{
+    g.ics.forEach(ic=>{
+      if(ic.n.toLowerCase().includes(q) || (ic.h||'').toLowerCase().includes(q) || grp.toLowerCase().includes(q)){
+        results.push({type:'ic', title:ic.n, sub:`${grp}${ic.h?' · '+ic.h:''}`, action:()=>{jumpTab('group'); setTimeout(()=>openICProfile(ic),300);}});
+      }
+    });
+  });
+  SECTOR_LIST.forEach(s=>{
+    if(s.toLowerCase().includes(q)) results.push({type:'sector', title:s, sub:'Sector category', action:()=>jumpTab('sector')});
+  });
+  ALL_ALERTS.forEach(a=>{
+    const hay = [a.title,a.summary,...(a.affected_ics||[]),...(a.affected_sectors||[])].join(' ').toLowerCase();
+    if(hay.includes(q)) results.push({type:'alert', title:a.title, sub:a.summary, action:()=>jumpTab('alerts')});
+  });
+  if(!results.length){ el.innerHTML = '<div class="alert-empty"><i class="fa fa-magnifying-glass"></i>No matches.</div>'; return; }
+  el.innerHTML = results.slice(0,15).map((r,i)=>`
+    <div class="gs-result" onclick="window._gsAction${i}()">
+      <span class="gs-result-type gs-t-${r.type}">${r.type}</span>
+      <div class="gs-result-title">${r.title}</div>
+      <div class="gs-result-sub">${r.sub}</div>
+    </div>`).join('');
+  results.slice(0,15).forEach((r,i)=>{ window['_gsAction'+i] = r.action; });
+}
+
+// ═══════════════════════ AI COPILOT ═══════════════════════
+const CP_EXAMPLES = ["What changed today?","Which competitors are growing fastest?","Summarize recent alerts","What should management monitor in CMM?","Compare our alert volume by IC"];
+function renderCopilotExamples(){
+  document.getElementById('cp-examples').innerHTML = CP_EXAMPLES.map(q=>`<div class="cp-ex" onclick="document.getElementById('cp-input').value='${q.replace(/'/g,"\\'")}';sendCopilotMsg()">${q}</div>`).join('');
+}
+let CP_HISTORY = [];
+function addCpMsg(role, text){
+  CP_HISTORY.push({role, text});
+  const thread = document.getElementById('cp-thread');
+  thread.innerHTML += `<div class="cp-msg ${role==='user'?'user':'ai'}">
+    <div class="cp-avatar">${role==='user'?'🧑':'🤖'}</div>
+    <div class="cp-bubble">${text}</div></div>`;
+  thread.scrollTop = thread.scrollHeight;
+}
+async function sendCopilotMsg(){
+  const input = document.getElementById('cp-input');
+  const q = input.value.trim();
+  if(!q) return;
+  const key = getAPIKey();
+  if(!key){ jumpTab('news'); openAIConfig(); return; }
+  addCpMsg('user', q);
+  input.value='';
+  const btn = document.getElementById('cp-send-btn');
+  btn.disabled = true;
+  addCpMsg('ai', '<div class="ai-spinner"></div> Thinking...');
+  const thread = document.getElementById('cp-thread');
+
+  const context = `Org structure: ${JSON.stringify(ORG_STRUCTURE)}\n\nRecent alerts (most recent first, max 15): ${JSON.stringify(ALL_ALERTS.slice(0,15).map(a=>({title:a.title,summary:a.summary,severity:a.severity,ics:a.affected_ics,sectors:a.affected_sectors,type:a.news_type,swot:a.swot_category,source:a.source})))}`;
+
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'content-type':'application/json','x-api-key': key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-6', max_tokens:600,
+        system: `You are the AI Copilot for L&T's Central Strategy Department Strategic Intelligence Platform. Answer using ONLY the context provided (org structure + alerts already ingested on this platform). If the answer isn't in the context, say so explicitly rather than guessing — do not fabricate competitor names, financial figures, or news you weren't given. Never suggest Komatsu product portfolio changes (L&T is distributor only). Keep answers under 120 words, cite which alert/IC you're drawing from.\n\nContext:\n${context}`,
+        messages:[{role:'user', content:q}]
+      })
+    });
+    thread.lastElementChild.remove();
+    if(!res.ok){
+      const errData = await res.json().catch(()=>({}));
+      throw new Error(errData.error ? errData.error.message : 'HTTP '+res.status);
+    }
+    const data = await res.json();
+    const reply = data.content && data.content[0] ? data.content[0].text : 'No response.';
+    addCpMsg('ai', reply.replace(/\n/g,'<br>'));
+  }catch(err){
+    thread.lastElementChild.remove();
+    addCpMsg('ai', `⚠ ${err.message}`);
+  }finally{
+    btn.disabled = false;
+  }
+}
 
 // ═══════════════════════ INIT ═══════════════════════
 renderOrgGrid();
 renderOthersChart();
 updateAIStatus();
+renderCopilotExamples();
 </script>
 
 </body>
