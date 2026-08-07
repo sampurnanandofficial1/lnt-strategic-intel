@@ -41,9 +41,7 @@
   <button class="tab active" data-tab="overview"><i class="fa fa-gauge-high"></i> Executive Overview</button>
   <button class="tab" data-tab="financials"><i class="fa fa-chart-column"></i> Group Financials</button>
   <button class="tab" data-tab="group"><i class="fa fa-sitemap"></i> Independent Companies</button>
-  <button class="tab" data-tab="strategy"><i class="fa fa-bullseye"></i> Strategy &amp; Lakshya</button>
   <button class="tab" data-tab="sector"><i class="fa fa-tractor"></i> Sector Intelligence</button>
-  <button class="tab" data-tab="risk"><i class="fa fa-triangle-exclamation"></i> Risk Register</button>
   <button class="tab" data-tab="esg"><i class="fa fa-leaf"></i> ESG &amp; Capitals</button>
   <button class="tab" data-tab="upload"><i class="fa fa-file-import"></i> Document Intelligence</button>
   <button class="tab" data-tab="alerts"><i class="fa fa-bell"></i> Strategic Alerts <span id="alert-count-badge" class="tab-badge" style="display:none">0</span></button>
@@ -81,7 +79,7 @@
       <div class="card-body">
         <div class="g2">
           <div class="story-step" data-jump="financials"><div class="ss-n">1</div><div class="ss-t">Group Financials</div><div class="ss-d">Segment revenue, PBIT, order book</div></div>
-          <div class="story-step" data-jump="strategy"><div class="ss-n">2</div><div class="ss-t">Strategy</div><div class="ss-d">Lakshya 2026 → 2031</div></div>
+          <div class="story-step" data-subjump="strategy"><div class="ss-n">2</div><div class="ss-t">Strategy</div><div class="ss-d">Lakshya 2026 → 2031</div></div>
           <div class="story-step" data-jump="upload"><div class="ss-n">3</div><div class="ss-t">Ingest Documents</div><div class="ss-d">Newspapers, reports, articles</div></div>
           <div class="story-step" data-jump="alerts"><div class="ss-n">4</div><div class="ss-t">Act on Alerts</div><div class="ss-d">Impact by IC and sector</div></div>
         </div>
@@ -159,67 +157,86 @@
 <!-- ══ INDEPENDENT COMPANIES ══ -->
 <div class="section" id="sec-group">
   <div class="sec-head">
-    <div class="sec-title">Independent Companies &amp; Group Structure</div>
-    <div class="sec-sub" id="entity-counts"></div>
+    <div class="sec-title">Independent Companies</div>
+    <div class="sec-sub">Company profiles, Group strategy and risk — one consistent view per Independent Company across all 23.</div>
   </div>
 
-  <div class="card">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-sitemap"></i> Group Business Structure</div>
-      <span class="card-badge">Click any Independent Company for its profile · Source p.18–19</span>
+  <div id="ic-subnav" class="subnav">
+    <button class="subtab active" data-subtab="profiles"><i class="fa fa-sitemap"></i> Company Profiles</button>
+    <button class="subtab" data-subtab="strategy"><i class="fa fa-bullseye"></i> Strategy &amp; Lakshya</button>
+    <button class="subtab" data-subtab="risk"><i class="fa fa-triangle-exclamation"></i> Risk Register</button>
+  </div>
+
+  <!-- SUB: COMPANY PROFILES -->
+  <div class="subsection active" id="ic-sub-profiles">
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i class="fa fa-sitemap"></i> Group Business Structure</div>
+        <span class="card-badge">Click any Independent Company for its profile · Source p.18–19</span>
+      </div>
+      <div class="card-body"><div class="g4" id="org-grid" style="align-items:start"></div></div>
     </div>
-    <div class="card-body"><div class="g4" id="org-grid" style="align-items:start"></div></div>
-  </div>
+    <div class="sec-sub" id="entity-counts" style="margin:10px 2px 0"></div>
 
-  <div class="card" id="ic-profile-card" style="display:none">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-building"></i> Independent Company Profile</div>
-      <span class="card-badge" id="ic-profile-close" style="cursor:pointer">✕ Close</span>
-    </div>
-    <div class="card-body" id="ic-profile-body"></div>
-  </div>
-</div>
-
-<!-- ══ STRATEGY ══ -->
-<div class="section" id="sec-strategy">
-  <div class="sec-head">
-    <div class="sec-title">Strategy — Lakshya 2026 Outcome &amp; Lakshya 2031 Plan</div>
-    <div class="sec-sub">Source: Business Model and Strategy, Integrated Annual Report 2025-26, p.29–34.</div>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-clipboard-check"></i> Lakshya 2026 — Final Scorecard</div><span class="card-badge">p.29–30</span></div>
-    <div class="card-body tbl-wrap">
-      <table class="oem-tbl">
-        <thead><tr><th style="width:70px">SO</th><th style="width:24%">Strategic Objective</th><th>Performance in FY2025-26</th></tr></thead>
-        <tbody id="l26-body"></tbody>
-      </table>
+    <div class="card" id="ic-profile-card" style="display:none;margin-top:16px">
+      <div class="card-head">
+        <div class="card-title"><i class="fa fa-building"></i> Independent Company Profile</div>
+        <span class="card-badge" id="ic-profile-close" style="cursor:pointer">✕ Close</span>
+      </div>
+      <div class="card-body" id="ic-profile-body"></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-bullseye"></i> Lakshya 2031 (FY27–FY31) — Strategic Objectives</div><span class="card-badge">p.33</span></div>
-    <div class="card-body"><div class="g4" id="l31-obj" style="align-items:start"></div></div>
-  </div>
+  <!-- SUB: STRATEGY & LAKSHYA -->
+  <div class="subsection" id="ic-sub-strategy">
+    <div class="sec-sub" style="margin-bottom:14px">Source: Business Model and Strategy, Integrated Annual Report 2025-26, p.29–34.</div>
 
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-gears"></i> Lakshya 2031 — Strategic Enablers</div><span class="card-badge">p.33</span></div>
-    <div class="card-body"><div class="g3" id="l31-enablers"></div></div>
-  </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-clipboard-check"></i> Lakshya 2026 — Final Scorecard</div><span class="card-badge">p.29–30</span></div>
+      <div class="card-body tbl-wrap">
+        <table class="oem-tbl">
+          <thead><tr><th style="width:70px">SO</th><th style="width:24%">Strategic Objective</th><th>Performance in FY2025-26</th></tr></thead>
+          <tbody id="l26-body"></tbody>
+        </table>
+      </div>
+    </div>
 
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-diagram-project"></i> Lakshya 2031 — Independent Company Alignment Map</div><span class="card-badge">How each IC's own KPI tracks Lakshya progress</span></div>
-    <div class="card-body tbl-wrap">
-      <table class="oem-tbl">
-        <thead><tr><th>Independent Company</th><th>Segment</th><th>Lakshya 2031 Relevance</th><th>Primary tracking KPI</th></tr></thead>
-        <tbody id="lakshya-map-body"></tbody>
-      </table>
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-bullseye"></i> Lakshya 2031 (FY27–FY31) — Strategic Objectives</div><span class="card-badge">p.33</span></div>
+      <div class="card-body"><div class="g4" id="l31-obj" style="align-items:start"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-gears"></i> Lakshya 2031 — Strategic Enablers</div><span class="card-badge">p.33</span></div>
+      <div class="card-body"><div class="g3" id="l31-enablers"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-diagram-project"></i> Lakshya 2031 — Independent Company Alignment Map</div><span class="card-badge">How each IC's own KPI tracks Lakshya progress</span></div>
+      <div class="card-body tbl-wrap">
+        <table class="oem-tbl">
+          <thead><tr><th>Independent Company</th><th>Segment</th><th>Lakshya 2031 Relevance</th><th>Primary tracking KPI</th></tr></thead>
+          <tbody id="lakshya-map-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-globe"></i> Macro Outlook — CY2026</div><span class="card-badge">p.38</span></div>
+      <div class="card-body" id="macro-body"></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-globe"></i> Macro Outlook — CY2026</div><span class="card-badge">p.38</span></div>
-    <div class="card-body" id="macro-body"></div>
+  <!-- SUB: RISK REGISTER -->
+  <div class="subsection" id="ic-sub-risk">
+    <div class="sec-sub" style="margin-bottom:14px">Principal risks and mitigations as disclosed in the Risk Management Framework, Integrated Annual Report 2025-26, p.35–38.</div>
+    <div class="g2" id="risk-grid"></div>
+
+    <div class="sec-head" style="margin-top:24px">
+      <div class="sec-title" style="font-size:15px">Independent Company &amp; Business-Specific Risk Flags</div>
+      <div class="sec-sub">Risks called out in each business unit's own Outlook commentary, distinct from the Group-level register above.</div>
+    </div>
+    <div class="g2" id="ic-risk-grid"></div>
   </div>
 </div>
 
@@ -232,39 +249,13 @@
 
   <div class="g4" id="sector-gallery" style="align-items:start;margin-bottom:20px"></div>
 
-  <div class="card" id="sector-detail-card" style="display:none;margin-bottom:20px">
+  <div class="card" id="sector-detail-card" style="display:none">
     <div class="card-head">
       <div class="card-title" id="sector-detail-title"><i class="fa fa-building"></i></div>
       <span class="card-badge" id="sector-detail-close" style="cursor:pointer">✕ Close</span>
     </div>
     <div class="card-body" id="sector-detail-body"></div>
   </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-tractor"></i> Featured Deep Dive — Construction, Mining &amp; Machinery</div><span class="card-badge">Your internship's core coverage area</span></div>
-    <div class="card-body">
-      <div class="g6040">
-        <div class="ch h260"><canvas id="chartOthers"></canvas></div>
-        <div class="icp-warn"><i class="fa fa-circle-info"></i>
-        <div>CMM revenue is <strong>not separately disclosed</strong>. The Others segment (chart, left) bundles Realty, CE&amp;IPDD (incl. CMM), Smart Infrastructure and digital platforms/data centres. Click the "Construction, Mining &amp; Machinery" card above for the full narrative profile.</div></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ RISK ══ -->
-<div class="section" id="sec-risk">
-  <div class="sec-head">
-    <div class="sec-title">Risk Register</div>
-    <div class="sec-sub">Principal risks and mitigations as disclosed in the Risk Management Framework, Integrated Annual Report 2025-26, p.35–38.</div>
-  </div>
-  <div class="g2" id="risk-grid"></div>
-
-  <div class="sec-head" style="margin-top:24px">
-    <div class="sec-title" style="font-size:15px">Independent Company &amp; Business-Specific Risk Flags</div>
-    <div class="sec-sub">Risks called out in each business unit's own Outlook commentary, distinct from the Group-level register above.</div>
-  </div>
-  <div class="g2" id="ic-risk-grid"></div>
 </div>
 
 <!-- ══ ESG ══ -->

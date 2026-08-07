@@ -34,6 +34,20 @@ function jumpTab(name){
   var btn = document.querySelector('.tab[data-tab="'+name+'"]');
   if(btn) switchTab(btn);
 }
+function switchSubTab(btn){
+  var subtabs = document.querySelectorAll(".subtab");
+  for(var i=0;i<subtabs.length;i++) subtabs[i].classList.remove("active");
+  btn.classList.add("active");
+  var subs = document.querySelectorAll(".subsection");
+  for(var j=0;j<subs.length;j++) subs[j].classList.remove("active");
+  var target = document.getElementById("ic-sub-"+btn.getAttribute("data-subtab"));
+  if(target) target.classList.add("active");
+}
+function jumpToICSubtab(name){
+  jumpTab("group");
+  var btn = document.querySelector('.subtab[data-subtab="'+name+'"]');
+  if(btn) switchSubTab(btn);
+}
 function logout(){
   localStorage.removeItem("ltintel_auth_v1");
   window.location.replace("login.html");
@@ -321,21 +335,6 @@ function renderStrategy(){
 }
 
 /* ═══════════ SECTOR INTELLIGENCE (CMM) ═══════════ */
-function renderSector(){
-  var others = null;
-  for(var i=0;i<SEGMENTS.length;i++){ if(SEGMENTS[i].n==="Others") others = SEGMENTS[i]; }
-  if(_charts.others) _charts.others.destroy();
-  _charts.others = new Chart(document.getElementById("chartOthers"), {
-    type:"bar",
-    data:{labels:["FY2024-25","FY2025-26"],datasets:[
-      {label:"Revenue (\u20b9 cr)",data:[others.rev25,others.rev26],backgroundColor:"#1B3A6B",borderRadius:5},
-      {label:"Segment PBIT (\u20b9 cr)",data:[others.pbit25,others.pbit26],backgroundColor:"#F59E0B",borderRadius:5}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{font:{size:10},boxWidth:10}}},
-      scales:{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}}
-  });
-}
-
 /* ═══════════ RISK ═══════════ */
 function renderRisks(){
   document.getElementById("risk-grid").innerHTML = RISKS.map(function(r){
@@ -868,7 +867,7 @@ function runGlobalSearch(){
   });
   RISKS.forEach(function(r){
     if((r.t+" "+r.c+" "+r.d).toLowerCase().indexOf(q)>=0){
-      results.push({type:"risk",title:r.t,sub:r.c+" risk \u00b7 "+r.d.slice(0,110)+"...",act:function(){ jumpTab("risk"); }});
+      results.push({type:"risk",title:r.t,sub:r.c+" risk \u00b7 "+r.d.slice(0,110)+"...",act:function(){ jumpToICSubtab("risk"); }});
     }
   });
   ALL_ALERTS.forEach(function(a){
@@ -1006,9 +1005,17 @@ function wireEvents(){
   for(var i=0;i<tabs.length;i++){
     tabs[i].addEventListener("click", function(){ switchTab(this); });
   }
+  var subtabs = document.querySelectorAll(".subtab");
+  for(var st=0;st<subtabs.length;st++){
+    subtabs[st].addEventListener("click", function(){ switchSubTab(this); });
+  }
   var jumps = document.querySelectorAll("[data-jump]");
   for(var j=0;j<jumps.length;j++){
     jumps[j].addEventListener("click", function(){ jumpTab(this.getAttribute("data-jump")); });
+  }
+  var subjumps = document.querySelectorAll("[data-subjump]");
+  for(var sj=0;sj<subjumps.length;sj++){
+    subjumps[sj].addEventListener("click", function(){ jumpToICSubtab(this.getAttribute("data-subjump")); });
   }
   document.getElementById("btn-logout").addEventListener("click", logout);
   document.getElementById("classify-btn").addEventListener("click", classifyDocument);
@@ -1048,7 +1055,6 @@ function init(){
   renderOrgGrid();
   renderStrategy();
   renderLakshyaMap();
-  renderSector();
   renderSectorGallery();
   renderRisks();
   renderESG();

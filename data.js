@@ -112,7 +112,7 @@ var ORG_STRUCTURE = {
   ]},
   "Hi-Tech Manufacturing": {head:"", ics:[
     {n:"Heavy Engineering & Manufacturing", h:"Anil V. Parab", seg:"Hi-Tech Manufacturing"},
-    {n:"Construction, Mining & Machinery", h:"Falgun Chokshi", seg:"Others", hl:true, deep:true,
+    {n:"Construction, Mining & Machinery", h:"Falgun Chokshi", seg:"Others",
      sub:"Incl. L&T Valves, Rubber Processing Machinery, L&T Construction Equipment, L&T Special Steels & Heavy Forgings"},
     {n:"Precision Engineering & Systems", h:"Arun Ramchandani", seg:"Hi-Tech Manufacturing"}
   ]},
