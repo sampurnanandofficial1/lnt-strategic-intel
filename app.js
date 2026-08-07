@@ -12,7 +12,10 @@ var ALERTS_COLLECTION = "intel_alerts";
 
 /* ═══════════ HELPERS ═══════════ */
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function cite(p){ return '<a class="src-tag" href="'+AR_URL+'" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> '+esc(p)+'</a>'; }
+function cite(p){
+  var label = /^p\.?\s*\d/.test(p) ? "IAR FY26, "+p : p;
+  return '<a class="src-tag" href="'+AR_URL+'" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> '+esc(label)+'</a>';
+}
 function fmt(n){ return n==null ? "\u2014" : n.toLocaleString("en-IN"); }
 function pct(a,b){ if(!b) return "\u2014"; var v=((a-b)/b*100); return (v>=0?"+":"")+v.toFixed(1)+"%"; }
 function pctClass(a,b){ return a>=b ? "up" : "down"; }
