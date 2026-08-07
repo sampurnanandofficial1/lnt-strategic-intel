@@ -444,29 +444,120 @@ function updateAIStatus(){
 
 /* ═══════════ DOCUMENT INGESTION ═══════════ */
 var PENDING_FILES = [];
+var PDFJS_READY = false;
+window.addEventListener("pdfjs-ready", function(){ PDFJS_READY = true; });
+
+var PDF_IMAGE_PAGE_CAP = 18;      // stays under Anthropic's 20-images-per-request limit
+var PDF_IMAGE_SCALE = 1.4;        // ~0.2-0.3MB per page JPEG at this scale, well under 5MB/image limit
+var PDF_TEXT_DENSITY_MIN = 800;   // chars/page below this => treat as scanned/image PDF
+                                    // (real text pages run 1,000s-10,000s/page; paywall/boilerplate-only
+                                    //  scanned PDFs observed at ~180 chars/page — verified against real files)
+var TEXT_CHAR_BUDGET = 60000;     // per-file cap on extracted text sent to the API
+
+function readFileAsDataURL(file){
+  return new Promise(function(resolve,reject){
+    var reader = new FileReader();
+    reader.onload = function(e){ resolve(e.target.result); };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+function readFileAsArrayBuffer(file){
+  return new Promise(function(resolve,reject){
+    var reader = new FileReader();
+    reader.onload = function(e){ resolve(e.target.result); };
+    reader.onerror = reject;
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+async function processPdfFile(file){
+  var buf = await readFileAsArrayBuffer(file);
+  var loadingTask = window.pdfjsLib.getDocument({ data: buf });
+  var doc = await loadingTask.promise;
+  var totalPages = doc.numPages;
+
+  var fullText = "";
+  for(var p=1; p<=totalPages; p++){
+    var page = await doc.getPage(p);
+    var content = await page.getTextContent();
+    fullText += content.items.map(function(it){ return it.str; }).join(" ") + "\n\n";
+  }
+  fullText = fullText.trim();
+  var density = fullText.length / totalPages;
+
+  if(density >= PDF_TEXT_DENSITY_MIN){
+    var truncated = fullText.length > TEXT_CHAR_BUDGET;
+    return {
+      name: file.name, kind:"pdf", mode:"text", totalPages: totalPages,
+      text: truncated ? fullText.slice(0, TEXT_CHAR_BUDGET) : fullText,
+      textLength: fullText.length, truncated: truncated
+    };
+  }
+
+  // Scanned / image-based PDF: render pages to JPEGs instead
+  var renderPages = Math.min(totalPages, PDF_IMAGE_PAGE_CAP);
+  var images = [];
+  for(var i=1; i<=renderPages; i++){
+    var pg = await doc.getPage(i);
+    var viewport = pg.getViewport({ scale: PDF_IMAGE_SCALE });
+    var canvas = document.createElement("canvas");
+    canvas.width = viewport.width; canvas.height = viewport.height;
+    await pg.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
+    var dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+    images.push(dataUrl.split(",")[1]);
+  }
+  return {
+    name: file.name, kind:"pdf", mode:"images", totalPages: totalPages,
+    renderedPages: renderPages, images: images
+  };
+}
 
 function handleFileSelect(evt){
   var files = evt.target.files;
-  for(var i=0;i<files.length;i++){
-    (function(file){
-      var reader = new FileReader();
-      reader.onload = function(e){
-        var b64 = String(e.target.result).split(",")[1];
-        PENDING_FILES.push({name:file.name, type:file.type, size:file.size, b64:b64});
-        renderPendingFiles();
-      };
-      reader.readAsDataURL(file);
-    })(files[i]);
-  }
+  var _loop = async function(file){
+    var entry = { name:file.name, type:file.type, size:file.size, status:"processing" };
+    PENDING_FILES.push(entry);
+    renderPendingFiles();
+
+    try{
+      if(file.type.indexOf("pdf")>=0){
+        if(!PDFJS_READY && !window.pdfjsLib){
+          await new Promise(function(res){ window.addEventListener("pdfjs-ready", res, {once:true}); setTimeout(res,4000); });
+        }
+        var result = await processPdfFile(file);
+        entry.status = "done"; entry.mode = result.mode; entry.kind = result.kind; entry.totalPages = result.totalPages;
+        if(result.mode==="text"){ entry.text = result.text; entry.textLength = result.textLength; entry.truncated = result.truncated; }
+        else { entry.images = result.images; entry.renderedPages = result.renderedPages; }
+      } else if(file.type.indexOf("image")>=0){
+        var dataUrl = await readFileAsDataURL(file);
+        entry.status = "done"; entry.mode = "images"; entry.images = [dataUrl.split(",")[1]];
+        entry.mediaType = file.type;
+      } else {
+        entry.status = "error"; entry.error = "Unsupported file type";
+      }
+    } catch(err){
+      entry.status = "error"; entry.error = err.message || "Failed to process file";
+    }
+    renderPendingFiles();
+  };
+  for(var i=0;i<files.length;i++){ _loop(files[i]); }
   evt.target.value = "";
 }
+
 function renderPendingFiles(){
   var el = document.getElementById("pending-files");
   if(!PENDING_FILES.length){ el.innerHTML=""; return; }
   el.innerHTML = PENDING_FILES.map(function(f,i){
     var kb = (f.size/1024).toFixed(0);
-    var icon = f.type.indexOf("pdf")>=0 ? "\uD83D\uDCC4" : (f.type.indexOf("image")>=0 ? "\uD83D\uDDBC\uFE0F" : "\uD83D\uDCCE");
-    return '<div class="pfile"><span>'+icon+' '+esc(f.name)+' <span class="pf-size">'+kb+' KB</span></span>'+
+    var icon = f.type && f.type.indexOf("pdf")>=0 ? "\uD83D\uDCC4" : "\uD83D\uDDBC\uFE0F";
+    var status = "";
+    if(f.status==="processing") status = '<span class="pf-status pf-proc"><span class="ai-spinner" style="width:9px;height:9px;border-width:1.5px"></span> Processing\u2026</span>';
+    else if(f.status==="error") status = '<span class="pf-status pf-err">\u26a0 '+esc(f.error)+'</span>';
+    else if(f.mode==="text") status = '<span class="pf-status pf-ok">\u2705 Text extracted \u2014 '+fmt(f.textLength)+' chars, '+f.totalPages+' pages'+(f.truncated?' (truncated to '+fmt(TEXT_CHAR_BUDGET)+')':'')+'</span>';
+    else if(f.mode==="images" && f.kind==="pdf") status = '<span class="pf-status pf-warn">\uD83D\uDDBC\uFE0F Scanned PDF \u2014 sending '+f.renderedPages+' of '+f.totalPages+' pages as images'+(f.renderedPages<f.totalPages?' (page cap)':'')+'</span>';
+    else if(f.mode==="images") status = '<span class="pf-status pf-ok">\u2705 Ready</span>';
+    return '<div class="pfile"><div><div>'+icon+' '+esc(f.name)+' <span class="pf-size">'+kb+' KB</span></div>'+status+'</div>'+
       '<button class="pf-x" data-idx="'+i+'">\u2715</button></div>';
   }).join("");
   var btns = el.querySelectorAll(".pf-x");
@@ -519,6 +610,16 @@ async function classifyDocument(){
     resEl.innerHTML = '<div class="warn-box">Please paste article text or attach a file before analysing.</div>';
     return;
   }
+  var stillProcessing = PENDING_FILES.some(function(f){ return f.status==="processing"; });
+  if(stillProcessing){
+    resEl.innerHTML = '<div class="warn-box">Still processing attached file(s) \u2014 please wait a moment and try again.</div>';
+    return;
+  }
+  var fileErrors = PENDING_FILES.filter(function(f){ return f.status==="error"; });
+  if(fileErrors.length){
+    resEl.innerHTML = '<div class="err-box">\u26a0 '+esc(fileErrors[0].name)+': '+esc(fileErrors[0].error)+'. Remove it or try a different file.</div>';
+    return;
+  }
 
   var btn = document.getElementById("classify-btn");
   btn.disabled = true;
@@ -527,15 +628,32 @@ async function classifyDocument(){
 
   try{
     var content = [];
+    var extractedTexts = [];
+    var imageCount = 0;
+    var IMAGE_CAP = 20; // Anthropic API hard limit: max 20 images per request
+
     for(var i=0;i<PENDING_FILES.length;i++){
       var f = PENDING_FILES[i];
-      if(f.type.indexOf("pdf")>=0){
-        content.push({type:"document", source:{type:"base64", media_type:"application/pdf", data:f.b64}});
-      } else if(f.type.indexOf("image")>=0){
-        content.push({type:"image", source:{type:"base64", media_type:f.type, data:f.b64}});
+      if(f.mode==="text"){
+        extractedTexts.push("--- "+f.name+" ("+f.totalPages+" pages"+(f.truncated?", truncated to "+fmt(TEXT_CHAR_BUDGET)+" chars":"")+") ---\n"+f.text);
+      } else if(f.mode==="images"){
+        for(var j=0;j<f.images.length;j++){
+          if(imageCount>=IMAGE_CAP) break;
+          content.push({type:"image", source:{type:"base64", media_type: f.mediaType || "image/jpeg", data: f.images[j]}});
+          imageCount++;
+        }
       }
     }
-    content.push({type:"text", text:"Source: "+srcName+"\n\n"+(text?("Text:\n"+text.slice(0,14000)):"Analyse the attached file(s).")});
+
+    var combinedText = "Source: "+srcName+"\n\n";
+    if(text) combinedText += "Pasted text:\n"+text.slice(0,14000)+"\n\n";
+    if(extractedTexts.length) combinedText += extractedTexts.join("\n\n");
+    if(!text && !extractedTexts.length && imageCount>0) combinedText += "Analyse the attached page image(s).";
+    content.push({type:"text", text: combinedText});
+
+    var truncNote = PENDING_FILES.some(function(f){ return f.mode==="images" && f.kind==="pdf" && f.renderedPages<f.totalPages; })
+      ? " Note: one or more scanned PDFs were sent as a limited page sample due to the API's 20-image-per-request limit \u2014 mention in your summary if this may affect completeness."
+      : "";
 
     var res = await fetch("https://api.anthropic.com/v1/messages",{
       method:"POST",
@@ -548,7 +666,7 @@ async function classifyDocument(){
       body: JSON.stringify({
         model:"claude-sonnet-4-6",
         max_tokens:1200,
-        system: buildClassifySystemPrompt(),
+        system: buildClassifySystemPrompt()+truncNote,
         messages:[{role:"user", content:content}]
       })
     });
@@ -558,6 +676,7 @@ async function classifyDocument(){
       try { errData = await res.json(); } catch(e){}
       var msg = errData.error ? errData.error.message : ("HTTP "+res.status);
       if(res.status===401) msg = "Invalid API key. Click Configure AI to re-enter it.";
+      if(res.status===413 || (msg && msg.toLowerCase().indexOf("too large")>=0)) msg = "Request too large for the API even after processing ("+msg+"). Try removing a file or pasting just the relevant article text.";
       throw new Error(msg);
     }
 
