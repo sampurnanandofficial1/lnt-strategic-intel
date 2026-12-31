@@ -13,6 +13,7 @@ confidential, internal or client information.
 |---|---|
 | Overview | Headline KPIs with sources, business map, latest news on our businesses, milestones, group context, top risks |
 | News & signals | Auto-refreshed public news tagged by theme, company, geography and tone; filters, pins, read marks, saved views, shareable links, CSV, printable brief, weekly volume chart |
+| Library stories (in News) | Stories found through the IIM Lucknow library's PressReader access: headline, paper, date and an own-words summary only. Added by hand, since PressReader needs a library sign-in |
 | My watchlist | Per-person companies, themes, places and keywords; unread alerts with a tab badge; copy a text digest |
 | Capacity | India data centre operators, live vs pipeline MW, with chart |
 | Deals | Deals, MoUs, acquisitions and partnerships |

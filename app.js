@@ -64,7 +64,14 @@ function tagText(text){
 }
 
 /* ---------------- News ---------------- */
-var NEWS = [], FEED_META = null;
+var NEWS = [], FEED_ITEMS = [], FEED_META = null;
+function rebuildNews(){
+  var lib = trackerRows("library").filter(function(r){ return r.headline; }).map(function(r){
+    var t = tagText((r.headline||"")+" "+(r.summary||""));
+    return Object.assign({id:"lib_"+r.id, title:r.headline, url:(SRC[r.link]?SRC[r.link].u:r.link)||"", source:(r.publication||"")+" · via library", date:r.date, ts:Date.parse(r.date)/1000||0, summary:r.summary, library:true}, t);
+  });
+  NEWS = FEED_ITEMS.concat(lib).sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+}
 function loadNews(){
   return fetch("news.json?t="+Date.now()).then(function(r){ return r.ok?r.json():{items:[]}; }).catch(function(){ return {items:[]}; }).then(function(d){
     FEED_META = d;
@@ -73,8 +80,7 @@ function loadNews(){
     items.forEach(function(i){ seen[(i.title||"").toLowerCase().slice(0,60)]=1; });
     SEED_NEWS.forEach(function(s){ if(!seen[s.title.toLowerCase().slice(0,60)]){ var t=tagText(s.title+" "+s.source); items.push(Object.assign({}, s, t, {ts:Date.parse(s.date)/1000, seed:true})); } });
     items.forEach(function(i){ if(!i.themes){ Object.assign(i, tagText(i.title+" "+(i.source||""))); } });
-    items.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
-    NEWS = items;
+    FEED_ITEMS = items; rebuildNews();
     var pill=$("feed-pill"), pt=$("feed-pill-t");
     if(d.generated_at){ var hrs=(Date.now()-Date.parse(d.generated_at))/3600000; pt.textContent="Feed updated "+(hrs<1?"<1 h":Math.round(hrs)+" h")+" ago"; pill.classList.toggle("stale", hrs>36); }
     else { pt.textContent="Feed starts after first run"; pill.classList.add("stale"); }
@@ -112,10 +118,11 @@ function newsItemHTML(i, compact){
   var tags = (i.themes||[]).map(function(t){return '<span class="tag th">'+esc(t)+'</span>';}).join("")+
              (i.companies||[]).map(function(t){return '<span class="tag co">'+esc(t)+'</span>';}).join("")+
              (compact?"":(i.geographies||[]).map(function(t){return '<span class="tag geo">'+esc(t)+'</span>';}).join(""))+
-             (i.tone&&i.tone!=="Neutral"?'<span class="tag tone-'+esc(i.tone)+'">'+esc(i.tone)+'</span>':"");
+             (i.tone&&i.tone!=="Neutral"?'<span class="tag tone-'+esc(i.tone)+'">'+esc(i.tone)+'</span>':"")+
+             (i.library?'<span class="tag self">Library</span>':"");
   return '<div class="news-item'+(U.read[i.id]?' read':'')+'" data-id="'+esc(i.id)+'">'+
     '<div class="ni-main"><a class="ni-title" href="'+esc(i.url)+'" target="_blank" rel="noopener" data-open="'+esc(i.id)+'">'+esc(i.title)+'</a>'+
-    '<div class="ni-meta">'+esc(i.source||"")+' · '+esc(fmtDate(i.date))+'</div><div>'+tags+'</div></div>'+
+    '<div class="ni-meta">'+esc(i.source||"")+' · '+esc(fmtDate(i.date))+'</div>'+(i.summary&&!compact?'<div class="small" style="color:#334155;margin-top:2px">'+esc(i.summary)+'</div>':'')+'<div>'+tags+'</div></div>'+
     (compact?'':'<div class="ni-acts">'+
       '<button class="icon-btn'+(U.pins[i.id]?' on':'')+'" data-pin="'+esc(i.id)+'" title="Pin"><i class="fa fa-star"></i></button>'+
       '<button class="icon-btn" data-read="'+esc(i.id)+'" title="'+(U.read[i.id]?'Mark unread':'Mark read')+'"><i class="fa '+(U.read[i.id]?'fa-envelope':'fa-check')+'"></i></button>'+
@@ -199,12 +206,12 @@ function listenTeam(){
   if(!DB) return;
   if(teamUnsub) teamUnsub();
   teamUnsub = DB.collection(TEAM_COLL).onSnapshot(function(snap){
-    TEAM_EDITS={}; snap.forEach(function(doc){ TEAM_EDITS[doc.id]=doc.data(); });
+    TEAM_EDITS={}; snap.forEach(function(doc){ TEAM_EDITS[doc.id]=doc.data(); }); rebuildNews(); renderAlertBadge(); if(current==="news") renderNews();
     Object.keys(TRACKERS).forEach(renderTracker); renderOverview();
   }, function(err){ console.warn("Team edits unavailable:", err.code||err.message); });
 }
 var TS = {}; // per-tracker UI state: {q, sort, dir, facet}
-function facetCol(tid){ return {capacity:null, deals:"entity", policy:"area", semis:"type", demand:"who", risks:"area"}[tid]; }
+function facetCol(tid){ return {capacity:null, library:"publication", deals:"entity", policy:"area", semis:"type", demand:"who", risks:"area"}[tid]; }
 function renderTracker(tid){
   var T=TRACKERS[tid], host=$("trk-"+tid); if(!host) return;
   var st = TS[tid] = TS[tid] || {q:"", sort:null, dir:1, facet:""};
@@ -249,12 +256,12 @@ function renderTracker(tid){
   if(tid==="capacity") renderCapChart();
   if(tid==="risks") renderHeat();
 }
-function afterTrackerChange(tid){ if(tid==="capacity") renderCapChart(); if(tid==="risks"){ renderHeat(); renderOverview(); } }
+function afterTrackerChange(tid){ if(tid==="library"){ rebuildNews(); renderNews(); renderOverview(); renderAlertBadge(); } if(tid==="capacity") renderCapChart(); if(tid==="risks"){ renderHeat(); renderOverview(); } }
 function openRowEditor(tid, rowId, row){
   var T=TRACKERS[tid];
   var form = T.cols.map(function(c){
     var v=row[c.k]; if(c.type==="src" && SRC[v]) v=SRC[v].u;
-    var long = /detail|what|relevance|mitigation|driver|implication|signal/.test(c.k);
+    var long = /detail|what|relevance|mitigation|driver|implication|signal|summary|headline/.test(c.k);
     return '<div class="'+(long?'full':'')+'"><label>'+esc(c.label)+(c.type==="src"?' (link)':'')+(c.type==="date"?' (YYYY-MM-DD)':'')+'</label>'+
       (long?'<textarea class="inp" rows="2" data-f="'+c.k+'">'+esc(v)+'</textarea>':'<input class="inp" data-f="'+c.k+'" value="'+esc(v)+'"'+(c.type==="num"?' inputmode="decimal"':'')+'>')+'</div>';
   }).join("");
@@ -393,6 +400,7 @@ function renderGuide(){
     '<h4>4. Keep the trackers current</h4><p>Every tracker (capacity, deals, policy, semis, demand, risks) has <b>Add row</b>, edit and remove. Signed in, your edits are shared with the team and marked "Team edit". Not signed in, they stay on this device and are marked "This device". Add public information only, with a source link.</p>'+
     '<h4>5. Export</h4><p><b>CSV</b> on any table or the news list. <b>PDF</b> at the top prints the tab you are on; <b>Print brief</b> on News prints the filtered headlines as a one-page brief.</p>'+
     '<h4>6. AI desk (optional)</h4><p>Add your own Anthropic API key to tag pasted articles and ask questions answered from the dashboard data. The key stays in your browser.</p>'+
+    '<h4>Library stories</h4><p>Stories from papers such as Mint, The Hindu, Business Standard and BusinessLine, found through the IIM Lucknow library\'s PressReader access, are listed under <b>News &amp; signals → Library stories</b> and appear in the feed with a Library tag. Only the headline, paper, date and a short summary in our own words go in, because this site is public. These can\'t refresh by themselves, because PressReader needs a library sign-in; anyone with access can add one with <b>Add row</b>. The links open for people with library or PressReader access.</p>'+
     '<h4>How the news feed works</h4><p>Twice a day a GitHub Action runs public Google News searches listed in <code>config/feeds.json</code>, tags results with the keyword rules in <code>config/taxonomy.json</code>, and republishes the site. To track a new company or topic, add a search or keyword to those files on GitHub.</p>'+
     '<h4>Data policy</h4><p>Everything here comes from public sources. The site is public, so never add confidential, internal or client information.</p>';
   var used={}; KPIS.forEach(function(k){used[k.src]=1;}); Object.keys(SRC).forEach(function(k){used[k]=1;});
