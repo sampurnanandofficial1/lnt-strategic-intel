@@ -28,6 +28,7 @@ var SRC = {
   ops:      {t:"EnergyMap IDCR: India data centre operator landscape (15 May 2026, data as of Q4 2025)", u:"https://www.energymap.in/idcr/operator-landscape"},
   outlook:  {t:"Outlook Business: India's data centre boom (14 Oct 2025)", u:"https://www.outlookbusiness.com/explainers/indias-data-centre-boom-adani-reliance-bharti-in-fast-lane-in-a-crowded-field"},
   msft:     {t:"Microsoft: US$17.5 billion investment in India (9 Dec 2025)", u:"https://news.microsoft.com/source/asia/2025/12/09/microsoft-invests-us17.5-billion-in-india-to-drive-ai-diffusion-at-population-scale/"},
+  nvltn:    {t:"Inc42: NVIDIA to pick up 14% stake in L&T's AI infra arm (14 Dec 2026)", u:"https://inc42.com/buzz/nvidia-to-pick-up-14-stake-in-lts-ai-infra-arm-for-%e2%82%b9219-cr/"},
   amzn:     {t:"The Star: Amazon, Microsoft pledge US$52 billion for India (12 Dec 2025)", u:"https://www.thestar.com.my/business/business-news/2025/12/12/amazon-microsoft-pledge-us52bil-funding"}
 };
 
@@ -41,12 +42,12 @@ var BUSINESS_UNITS = [
           "Data centre investment is reported under the Technology Platforms & Services (TPS) segment"],
    src:["q2fy27","chennai2","mahape","dholera","inc42"]},
   {id:"ltn", name:"LTN Compute (AI factory)", icon:"fa-microchip",
-   what:"Wholly owned subsidiary that runs AI compute. Building an AI factory at the Chennai campus.",
+   what:"Vyoma.AI's AI compute subsidiary. NVIDIA agreed in Dec 2026 to take up to 14.04% for ₹218.6 crore; Vyoma keeps 85.96% and board control. Building an AI factory at the Chennai campus.",
    facts:["Planned 10,000+ NVIDIA B300 GPUs; management put the cost at about USD 750 million",
           "Long-term deployment agreement with US-based Together AI for a significant share of the capacity",
           "Commissioning targeted for January 2027",
           "Next: about 50 MW adjoining Sriperumbudur plus about 30 MW more, for 100+ MW of AI capacity in 1.5 to 2 years"],
-   src:["q2fy27","together"]},
+   src:["q2fy27","together","nvltn"]},
   {id:"ltsct", name:"L&T Semiconductor Technologies (LTSCT)", icon:"fa-memory",
    what:"Wholly owned fabless chip design company. Focus on power, compute, connectivity and analog for automotive, industrial and energy markets.",
    facts:["Unveiled 40 products and platforms, including its first 1,200V silicon carbide MOSFET platform",
@@ -132,6 +133,7 @@ var TRACKERS = {
       {id:"d9",date:"2026-08-13",entity:"LTN Compute",counterparty:"Together AI",type:"Order / partnership",detail:"AI factory with 10,000 NVIDIA B300 GPUs at Chennai",value:"Mega order",src:"together"},
       {id:"d10",date:"2026-09-21",entity:"LTSCT",counterparty:"Tata Electronics",type:"Partnership",detail:"Fabrication and packaging of LTSCT chips in India",value:"",src:"tata"},
       {id:"d11",date:"2026-10-30",entity:"Vyoma",counterparty:"Chennai",type:"Groundbreaking",detail:"52 MW second facility at Chennai AI factory campus",value:"",src:"chennai2"},
+      {id:"d13",date:"2026-12-14",entity:"LTN Compute",counterparty:"NVIDIA",type:"Minority investment",detail:"NVIDIA to take up to 14.04% via preferential allotment; Vyoma also invests ₹1,238.5 cr",value:"₹218.6 cr",src:"nvltn"},
       {id:"d12",date:"2026",entity:"L&T",counterparty:"Vyoma.AI",type:"Internal transfer",detail:"Data centre and cloud business transferred to Vyoma.AI",value:"₹1,400 cr",src:"inc42"}
     ]
   },
