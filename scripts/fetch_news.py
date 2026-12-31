@@ -13,6 +13,7 @@ import os
 import re
 import sys
 import hashlib
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -126,6 +127,7 @@ def main(argv):
             print("query failed:", q, "-", e, file=sys.stderr)
         if local:
             break
+        time.sleep(1.5)  # be gentle with the news service and avoid HTTP 429
 
     if ok == 0:
         print("No query succeeded; keeping previous news.json", file=sys.stderr)
