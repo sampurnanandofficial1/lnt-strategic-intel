@@ -1,21 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>/* auth guard */
-(function(){
-  var LS="ltintel_auth_v1";
-  document.documentElement.style.visibility="hidden";
-  try{
-    var a=JSON.parse(localStorage.getItem(LS));
-    if(a&&a.t==="ok"&&a.e&&Date.now()<a.e){ document.documentElement.style.visibility="visible"; return; }
-  }catch(e){}
-  localStorage.removeItem(LS);
-  window.location.replace("login.html?r="+encodeURIComponent(window.location.pathname));
-})();
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>L&amp;T Strategic Intelligence Platform</title>
+<title>L&amp;T Electronics &amp; Data Centre Intelligence</title>
+<meta name="description" content="Strategy desk for L&T's electronics, semiconductor and data centre businesses. Public sources only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,462 +14,212 @@
 
 <nav class="topnav">
   <div class="tn-brand">
-    <div class="tn-badge">🧠</div>
+    <div class="tn-badge"><i class="fa fa-server"></i></div>
     <div>
-      <div class="tn-t">L&amp;T Strategic Intelligence Platform</div>
-      <div class="tn-s">Central Strategy Department · Group-wide Intelligence &amp; Alerts</div>
+      <div class="tn-t">L&amp;T Electronics &amp; Data Centre Intelligence</div>
+      <div class="tn-s">Strategy desk · data centres, AI compute, semiconductors, electronics · public sources only</div>
     </div>
   </div>
   <div class="tn-right">
-    <div class="tn-pill"><div class="live-dot"></div>Live</div>
-    <div class="tn-btn" id="btn-logout">⏻ Logout</div>
+    <div class="tn-pill" id="feed-pill" title="News feed status"><div class="live-dot"></div><span id="feed-pill-t">Loading feed</span></div>
+    <button class="tn-btn" id="btn-profile" title="Switch profile"><i class="fa fa-user"></i> <span id="profile-name">Guest</span></button>
+    <button class="tn-btn" id="btn-signin" title="Sign in to share tracker edits with your team"><i class="fa-brands fa-google"></i> <span id="signin-t">Sign in</span></button>
+    <button class="tn-btn" id="btn-print" title="Export this tab as PDF"><i class="fa fa-file-pdf"></i> PDF</button>
   </div>
 </nav>
 
-<div id="tabs">
-  <button class="tab active" data-tab="overview"><i class="fa fa-gauge-high"></i> Executive Overview</button>
-  <button class="tab" data-tab="financials"><i class="fa fa-chart-column"></i> Group Financials</button>
-  <button class="tab" data-tab="group"><i class="fa fa-sitemap"></i> Independent Companies</button>
-  <button class="tab" data-tab="sector"><i class="fa fa-tractor"></i> Sector Intelligence</button>
-  <button class="tab" data-tab="esg"><i class="fa fa-leaf"></i> ESG &amp; Capitals</button>
-  <button class="tab" data-tab="upload"><i class="fa fa-file-import"></i> Document Intelligence</button>
-  <button class="tab" data-tab="alerts"><i class="fa fa-bell"></i> Strategic Alerts <span id="alert-count-badge" class="tab-badge" style="display:none">0</span></button>
-  <button class="tab" data-tab="swot"><i class="fa fa-chess-board"></i> SWOT Evolution</button>
-  <button class="tab" data-tab="search"><i class="fa fa-magnifying-glass"></i> Search</button>
-  <button class="tab" data-tab="copilot"><i class="fa fa-robot"></i> AI Copilot</button>
-  <button class="tab" data-tab="verify"><i class="fa fa-shield-halved"></i> Sources</button>
+<div id="tabs" role="tablist">
+  <button class="tab active" data-tab="overview"><i class="fa fa-gauge-high"></i> Overview</button>
+  <button class="tab" data-tab="news"><i class="fa fa-newspaper"></i> News &amp; signals</button>
+  <button class="tab" data-tab="watch"><i class="fa fa-bell"></i> My watchlist <span id="alert-badge" class="tab-badge" style="display:none">0</span></button>
+  <button class="tab" data-tab="capacity"><i class="fa fa-industry"></i> Capacity</button>
+  <button class="tab" data-tab="deals"><i class="fa fa-handshake"></i> Deals</button>
+  <button class="tab" data-tab="policy"><i class="fa fa-landmark"></i> Policy</button>
+  <button class="tab" data-tab="semis"><i class="fa fa-microchip"></i> Semis &amp; electronics</button>
+  <button class="tab" data-tab="demand"><i class="fa fa-chart-line"></i> Demand</button>
+  <button class="tab" data-tab="risks"><i class="fa fa-triangle-exclamation"></i> Risks</button>
+  <button class="tab" data-tab="ai"><i class="fa fa-robot"></i> AI desk</button>
+  <button class="tab" data-tab="guide"><i class="fa fa-circle-question"></i> Guide &amp; sources</button>
 </div>
 
-<!-- ══ EXECUTIVE OVERVIEW ══ -->
-<div class="section active" id="sec-overview">
-  <div class="lak-banner">
-    <div style="flex:1;min-width:290px">
-      <div class="lak-tag">Strategic Plan Transition · FY2025-26</div>
-      <div class="lak-title">Lakshya 2026 concluded → Lakshya 2031 now active</div>
-      <div class="lak-desc">Lakshya 2026 concluded in March 2026. L&amp;T commenced formulation of its next five-year plan, <strong>Lakshya 2031 (FY27–FY31)</strong>, nearly a year ahead — ensuring strategic continuity, sharper portfolio choices and preparedness for the next phase of enterprise growth.</div>
+<!-- OVERVIEW -->
+<section class="section active" id="sec-overview">
+  <div class="banner">
+    <div>
+      <div class="banner-tag">Business at a glance</div>
+      <div class="banner-title">Data centres, AI compute, chip design and industrial electronics</div>
+      <div class="banner-desc">One place for the team to follow L&amp;T's electronics and data centre businesses, their competitors, policy and demand. Every number links to its public source. Add what you learn in the trackers so the whole team sees it.</div>
     </div>
-    <div class="lak-chips">
-      <div class="lak-chip"><div class="yr">2026</div><div class="lb">Concluded</div></div>
-      <i class="fa fa-arrow-right" style="opacity:.5"></i>
-      <div class="lak-chip on"><div class="yr">2031</div><div class="lb">Active Plan</div></div>
+    <div class="banner-actions">
+      <button class="btn light" data-goto="news"><i class="fa fa-newspaper"></i> Latest news</button>
+      <button class="btn light" data-goto="watch"><i class="fa fa-bell"></i> Set up my watchlist</button>
     </div>
   </div>
-
-  <div class="g4" id="kpi-row" style="margin-bottom:16px"></div>
-  <div class="g3" id="kpi-row-2" style="margin-bottom:18px"></div>
-
-  <div class="g6040">
+  <div class="kpi-grid" id="kpi-grid"></div>
+  <div class="g2">
     <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-earth-asia"></i> Domestic vs International Mix — FY2025-26</div></div>
-      <div class="card-body" id="geo-mix"></div>
+      <div class="card-head"><div class="card-title"><i class="fa fa-sitemap"></i> Business map</div><div class="card-note">Public entities only</div></div>
+      <div class="card-body" id="bu-map"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fa fa-bolt"></i> Latest on our businesses</div><button class="link-btn" data-goto="news">All news →</button></div>
+        <div class="card-body" id="ov-news"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fa fa-flag-checkered"></i> Milestones to watch</div></div>
+        <div class="card-body" id="ov-milestones"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fa fa-building"></i> Group context</div><div class="card-note" id="gc-asof"></div></div>
+        <div class="card-body" id="ov-group"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fa fa-fire"></i> Top risks</div><button class="link-btn" data-goto="risks">Risk register →</button></div>
+        <div class="card-body" id="ov-risks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="section" id="sec-news">
+  <div class="sec-head">
+    <div><h2>News &amp; signals</h2><p>Public news, refreshed automatically twice a day and tagged by theme, company and geography. Save a set of filters as a view, or copy a link to share it.</p></div>
+    <div class="sec-actions">
+      <button class="btn" id="news-save-view"><i class="fa fa-bookmark"></i> Save view</button>
+      <button class="btn" id="news-copy-link"><i class="fa fa-link"></i> Copy link</button>
+      <button class="btn" id="news-csv"><i class="fa fa-file-csv"></i> CSV</button>
+      <button class="btn" id="news-brief"><i class="fa fa-file-lines"></i> Print brief</button>
+    </div>
+  </div>
+  <div class="views-row" id="news-views"></div>
+  <div class="filters card">
+    <div class="filter-row">
+      <input id="nf-q" class="inp grow" placeholder="Search headlines, sources, tags">
+      <select id="nf-co" class="inp"><option value="">All companies</option></select>
+      <select id="nf-geo" class="inp"><option value="">All geographies</option></select>
+      <select id="nf-days" class="inp">
+        <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="60">Last 60 days</option><option value="0">All dates</option>
+      </select>
+      <select id="nf-tone" class="inp"><option value="">Any tone</option><option>Positive</option><option>Watch</option><option>Neutral</option></select>
+    </div>
+    <div class="chip-row" id="nf-themes"></div>
+    <div class="filter-row small">
+      <label class="chk"><input type="checkbox" id="nf-mine"> Only my watchlist</label>
+      <label class="chk"><input type="checkbox" id="nf-unread"> Unread only</label>
+      <label class="chk"><input type="checkbox" id="nf-pinned"> Pinned only</label>
+      <button class="link-btn" id="nf-clear">Clear filters</button>
+      <span class="grow"></span>
+      <span class="muted" id="news-count"></span>
+    </div>
+  </div>
+  <div class="g7030">
+    <div class="card"><div class="card-body" id="news-list"></div></div>
+    <div>
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-chart-column"></i> Volume by theme (weekly)</div></div><div class="card-body"><canvas id="news-chart" height="230"></canvas></div></div>
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-ranking-star"></i> Most mentioned</div></div><div class="card-body" id="news-top"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WATCHLIST -->
+<section class="section" id="sec-watch">
+  <div class="sec-head">
+    <div><h2>My watchlist &amp; alerts</h2><p>Pick the companies, themes, places and keywords you care about. New matching news shows here as alerts and counts on the tab. Your watchlist belongs to your profile.</p></div>
+    <div class="sec-actions">
+      <button class="btn" id="watch-digest"><i class="fa fa-copy"></i> Copy digest</button>
+      <button class="btn" id="watch-markread"><i class="fa fa-check-double"></i> Mark all read</button>
+    </div>
+  </div>
+  <div class="g4060">
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-sliders"></i> What to watch</div></div>
+      <div class="card-body" id="watch-config"></div>
     </div>
     <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-route"></i> Platform Storyboard</div></div>
+      <div class="card-head"><div class="card-title"><i class="fa fa-bell"></i> Alerts</div><div class="card-note" id="watch-count"></div></div>
+      <div class="card-body" id="watch-alerts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKERS -->
+<section class="section" id="sec-capacity">
+  <div class="sec-head"><div><h2>Capacity tracker</h2><p id="hint-capacity"></p></div></div>
+  <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-chart-bar"></i> Live vs pipeline IT capacity (MW)</div><div class="card-note">Pipeline figures are lower bounds where the source says "+"</div></div><div class="card-body"><canvas id="cap-chart" height="120"></canvas></div></div>
+  <div id="trk-capacity"></div>
+</section>
+<section class="section" id="sec-deals">
+  <div class="sec-head"><div><h2>Deals &amp; partnerships</h2><p id="hint-deals"></p></div></div>
+  <div id="trk-deals"></div>
+</section>
+<section class="section" id="sec-policy">
+  <div class="sec-head"><div><h2>Policy &amp; incentives</h2><p id="hint-policy"></p></div></div>
+  <div id="trk-policy"></div>
+</section>
+<section class="section" id="sec-semis">
+  <div class="sec-head"><div><h2>Semiconductors &amp; electronics</h2><p id="hint-semis"></p></div></div>
+  <div class="g2" id="semis-units"></div>
+  <div id="trk-semis"></div>
+</section>
+<section class="section" id="sec-demand">
+  <div class="sec-head"><div><h2>Demand signals</h2><p id="hint-demand"></p></div></div>
+  <div id="trk-demand"></div>
+</section>
+<section class="section" id="sec-risks">
+  <div class="sec-head"><div><h2>Risk register</h2><p id="hint-risks"></p></div></div>
+  <div class="g4060">
+    <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-table-cells"></i> Heat map</div><div class="card-note">Likelihood × impact</div></div><div class="card-body" id="risk-heat"></div></div>
+    <div id="trk-risks"></div>
+  </div>
+</section>
+
+<!-- AI DESK -->
+<section class="section" id="sec-ai">
+  <div class="sec-head">
+    <div><h2>AI desk</h2><p>Paste an article to tag it and get suggested tracker entries, or ask a question answered from this dashboard's data. Uses your own Anthropic API key, kept only in this browser.</p></div>
+    <div class="sec-actions"><button class="btn" id="ai-config"><i class="fa fa-key"></i> <span id="ai-key-state">Add API key</span></button></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-head"><div class="card-title"><i class="fa fa-file-import"></i> Analyse an article</div></div>
       <div class="card-body">
-        <div class="g2">
-          <div class="story-step" data-jump="financials"><div class="ss-n">1</div><div class="ss-t">Group Financials</div><div class="ss-d">Segment revenue, PBIT, order book</div></div>
-          <div class="story-step" data-subjump="strategy"><div class="ss-n">2</div><div class="ss-t">Strategy</div><div class="ss-d">Lakshya 2026 → 2031</div></div>
-          <div class="story-step" data-jump="upload"><div class="ss-n">3</div><div class="ss-t">Ingest Documents</div><div class="ss-d">Newspapers, reports, articles</div></div>
-          <div class="story-step" data-jump="alerts"><div class="ss-n">4</div><div class="ss-t">Act on Alerts</div><div class="ss-d">Impact by IC and sector</div></div>
-        </div>
+        <textarea id="ai-text" class="inp area" placeholder="Paste article text or a press release here"></textarea>
+        <div class="row-actions"><button class="btn primary" id="ai-analyse"><i class="fa fa-wand-magic-sparkles"></i> Analyse</button><span class="muted" id="ai-analyse-st"></span></div>
+        <div id="ai-analyse-out"></div>
       </div>
     </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-bell"></i> Most Recent Strategic Alerts</div>
-      <span class="card-badge"><strong id="ov-alert-count">0</strong> total ingested</span>
-      <span class="card-badge" data-jump="alerts" style="cursor:pointer">View all →</span>
-    </div>
-    <div class="card-body"><div id="ov-recent-alerts"></div></div>
-  </div>
-</div>
-
-<!-- ══ GROUP FINANCIALS ══ -->
-<div class="section" id="sec-financials">
-  <div class="sec-head">
-    <div class="sec-title">Group Financials — FY2025-26</div>
-    <div class="sec-sub">Consolidated segment performance as reported in the Integrated Annual Report 2025-26. All figures ₹ crore.</div>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-table"></i> Segment-wise Revenue &amp; PBIT</div>
-      <span class="card-badge">IAR FY26 — Revenue: p.47 · PBIT: p.48</span>
-    </div>
-    <div class="card-body tbl-wrap">
-      <table class="oem-tbl">
-        <thead><tr>
-          <th>Segment</th><th class="num">Revenue FY25</th><th class="num">Revenue FY26</th><th class="num">Growth</th>
-          <th class="num">PBIT FY25</th><th class="num">PBIT FY26</th><th class="num">Growth</th><th class="num">PBIT Margin FY26</th>
-        </tr></thead>
-        <tbody id="seg-table-body"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="g2">
     <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-chart-column"></i> Segment Revenue — FY25 vs FY26</div></div>
-      <div class="card-body"><div class="ch h300"><canvas id="chartSegRev"></canvas></div></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-chart-column"></i> Segment PBIT — FY25 vs FY26</div></div>
-      <div class="card-body"><div class="ch h300"><canvas id="chartSegPbit"></canvas></div></div>
-    </div>
-  </div>
-
-  <div class="g2">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-chart-pie"></i> Order Book Composition — ₹7,40,327 cr</div><span class="card-badge">IAR FY26, p.46</span></div>
-      <div class="card-body"><div class="ch h260"><canvas id="chartOrderBook"></canvas></div></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-chart-pie"></i> Order Inflow Composition — ₹4,35,590 cr</div><span class="card-badge">IAR FY26, p.45</span></div>
-      <div class="card-body"><div class="ch h260"><canvas id="chartInflow"></canvas></div></div>
-    </div>
-  </div>
-
-  <div class="g2">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-building-columns"></i> Standalone Segment Revenue</div><span class="card-badge">IAR FY26 — Note 40, p.548</span></div>
-      <div class="card-body tbl-wrap" id="standalone-table"></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-comment-dots"></i> Segment Commentary</div></div>
-      <div class="card-body" id="seg-notes" style="max-height:520px;overflow-y:auto"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ INDEPENDENT COMPANIES ══ -->
-<div class="section" id="sec-group">
-  <div class="sec-head">
-    <div class="sec-title">Independent Companies</div>
-    <div class="sec-sub">Company profiles, Group strategy and risk — one consistent view per Independent Company across all 23.</div>
-  </div>
-
-  <div id="ic-subnav" class="subnav">
-    <button class="subtab active" data-subtab="profiles"><i class="fa fa-sitemap"></i> Company Profiles</button>
-    <button class="subtab" data-subtab="strategy"><i class="fa fa-bullseye"></i> Strategy &amp; Lakshya</button>
-    <button class="subtab" data-subtab="risk"><i class="fa fa-triangle-exclamation"></i> Risk Register</button>
-  </div>
-
-  <!-- SUB: COMPANY PROFILES -->
-  <div class="subsection active" id="ic-sub-profiles">
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title"><i class="fa fa-sitemap"></i> Group Business Structure</div>
-        <span class="card-badge">Click any Independent Company for its profile · Source: IAR FY26, p.18–19</span>
-      </div>
-      <div class="card-body"><div class="g4" id="org-grid" style="align-items:start"></div></div>
-    </div>
-    <div class="sec-sub" id="entity-counts" style="margin:10px 2px 0"></div>
-
-    <div class="card" id="ic-profile-card" style="display:none;margin-top:16px">
-      <div class="card-head">
-        <div class="card-title"><i class="fa fa-building"></i> Independent Company Profile</div>
-        <span class="card-badge" id="ic-profile-close" style="cursor:pointer">✕ Close</span>
-      </div>
-      <div class="card-body" id="ic-profile-body"></div>
-    </div>
-  </div>
-
-  <!-- SUB: STRATEGY & LAKSHYA -->
-  <div class="subsection" id="ic-sub-strategy">
-    <div class="sec-sub" style="margin-bottom:14px">Source: Business Model and Strategy, Integrated Annual Report 2025-26, p.29–34.</div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-clipboard-check"></i> Lakshya 2026 — Final Scorecard</div><span class="card-badge">IAR FY26, p.29–30</span></div>
-      <div class="card-body tbl-wrap">
-        <table class="oem-tbl">
-          <thead><tr><th style="width:70px">SO</th><th style="width:24%">Strategic Objective</th><th>Performance in FY2025-26</th></tr></thead>
-          <tbody id="l26-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-bullseye"></i> Lakshya 2031 (FY27–FY31) — Strategic Objectives</div><span class="card-badge">IAR FY26, p.33</span></div>
-      <div class="card-body"><div class="g4" id="l31-obj" style="align-items:start"></div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-gears"></i> Lakshya 2031 — Strategic Enablers</div><span class="card-badge">IAR FY26, p.33</span></div>
-      <div class="card-body"><div class="g3" id="l31-enablers"></div></div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-diagram-project"></i> Lakshya 2031 — Independent Company Alignment Map</div><span class="card-badge">How each IC's own KPI tracks Lakshya progress</span></div>
-      <div class="card-body tbl-wrap">
-        <table class="oem-tbl">
-          <thead><tr><th>Independent Company</th><th>Segment</th><th>Lakshya 2031 Relevance</th><th>Primary tracking KPI</th></tr></thead>
-          <tbody id="lakshya-map-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-globe"></i> Macro Outlook — CY2026</div><span class="card-badge">IAR FY26, p.38</span></div>
-      <div class="card-body" id="macro-body"></div>
-    </div>
-  </div>
-
-  <!-- SUB: RISK REGISTER -->
-  <div class="subsection" id="ic-sub-risk">
-    <div class="sec-sub" style="margin-bottom:14px">Principal risks and mitigations as disclosed in the Risk Management Framework, Integrated Annual Report 2025-26, p.35–38.</div>
-    <div class="g2" id="risk-grid"></div>
-
-    <div class="sec-head" style="margin-top:24px">
-      <div class="sec-title" style="font-size:15px">Independent Company &amp; Business-Specific Risk Flags</div>
-      <div class="sec-sub">Risks called out in each business unit's own Outlook commentary, distinct from the Group-level register above.</div>
-    </div>
-    <div class="g2" id="ic-risk-grid"></div>
-  </div>
-</div>
-
-<!-- ══ SECTOR INTELLIGENCE — ALL 23 ICs ══ -->
-<div class="section" id="sec-sector">
-  <div class="sec-head">
-    <div class="sec-title">Sector Intelligence — All 23 Independent Companies</div>
-    <div class="sec-sub">Every IC below has a business-unit-level profile sourced from its dedicated MD&amp;A section in the Integrated Annual Report 2025-26. Click any card for the full deep dive — overview, tracking KPIs, achievements, outlook, risk flags and Lakshya 2031 alignment.</div>
-  </div>
-
-  <div class="g4" id="sector-gallery" style="align-items:start;margin-bottom:20px"></div>
-
-  <div class="card" id="sector-detail-card" style="display:none">
-    <div class="card-head">
-      <div class="card-title" id="sector-detail-title"><i class="fa fa-building"></i></div>
-      <span class="card-badge" id="sector-detail-close" style="cursor:pointer">✕ Close</span>
-    </div>
-    <div class="card-body" id="sector-detail-body"></div>
-  </div>
-</div>
-
-<!-- ══ ESG ══ -->
-<div class="section" id="sec-esg">
-  <div class="sec-head">
-    <div class="sec-title">ESG &amp; Six Capitals</div>
-    <div class="sec-sub">Value Creation Model inputs and sustainability commitments, Integrated Annual Report 2025-26.</div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-cubes"></i> Value Creation Model — Input Capitals FY2025-26</div></div>
-    <div class="card-body">
-      <div class="g3" id="capitals-grid" style="align-items:start"></div>
-      <div style="margin-top:14px;font-size:10px;color:#94A3B8" id="capitals-cite"></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-leaf"></i> Sustainability Targets &amp; Performance</div></div>
-    <div class="card-body" id="esg-targets"></div>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-bullseye"></i> Lakshya 2026 → Lakshya 2031 — ESG Target Evolution</div><span class="card-badge">IAR FY26, p.225</span></div>
-    <div class="card-body">
-      <div class="g2">
-        <div id="esg-lakshya-26"></div>
-        <div id="esg-lakshya-31"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-industry"></i> Per-Business Emissions &amp; Water Withdrawal</div><span class="card-badge">Top 10 businesses disclosed</span></div>
-    <div class="card-body tbl-wrap" id="ic-emissions-table"></div>
-  </div>
-
-  <div class="g6040">
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-smog"></i> Scope 1+2 Emissions Intensity Trend</div><span class="card-badge">IAR FY26, p.216-217</span></div>
+      <div class="card-head"><div class="card-title"><i class="fa fa-comments"></i> Ask the desk</div></div>
       <div class="card-body">
-        <div class="ch h200"><canvas id="chartEmissionsTrend"></canvas></div>
-        <div style="font-size:10px;color:#94A3B8;margin-top:8px" id="emissions-note"></div>
+        <div id="ai-chat" class="chat"></div>
+        <div class="row-actions"><input id="ai-q" class="inp grow" placeholder="e.g. How does Vyoma's pipeline compare with Yotta and CtrlS?"><button class="btn primary" id="ai-ask"><i class="fa fa-paper-plane"></i></button></div>
+        <div class="muted small">Answers come only from the trackers and recent headlines in this dashboard. Check the linked sources before you use a number.</div>
       </div>
     </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><i class="fa fa-list"></i> Scope 3 — Top Categories FY2025-26</div><span class="card-badge">tCO2e</span></div>
-      <div class="card-body tbl-wrap" id="scope3-table"></div>
-    </div>
   </div>
+</section>
 
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-droplet"></i> Freshwater-Saving Initiatives</div></div>
-    <div class="card-body" id="water-initiatives"></div>
+<!-- GUIDE -->
+<section class="section" id="sec-guide">
+  <div class="sec-head"><div><h2>Guide &amp; sources</h2><p>How to use the dashboard, how the data gets here and where every number comes from.</p></div></div>
+  <div class="g2">
+    <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-compass"></i> Quick guide</div></div><div class="card-body guide" id="guide-body"></div></div>
+    <div class="card"><div class="card-head"><div class="card-title"><i class="fa fa-shield-halved"></i> Sources</div></div><div class="card-body" id="sources-body"></div></div>
   </div>
-</div>
+</section>
 
-<!-- ══ DOCUMENT INTELLIGENCE ══ -->
-<div class="section" id="sec-upload">
-  <div class="sec-head">
-    <div class="sec-title">Document Intelligence</div>
-    <div class="sec-sub">Upload newspapers, articles, reports or press releases. Claude classifies each against L&amp;T's Independent Company, segment and sector structure, then files a Strategic Alert that flows into Alerts, SWOT Evolution, Search and the AI Copilot.</div>
-  </div>
-
-  <div class="ai-status-bar">
-    <div class="ai-dot"></div>
-    <span class="ai-status-text">Claude AI not connected</span>
-    <button class="ubtn btn-ai-config" style="margin-left:auto;padding:6px 14px;font-size:11px">Configure AI</button>
-  </div>
-
-  <div class="card">
-    <div class="card-head">
-      <div class="card-title"><i class="fa fa-file-import"></i> Upload &amp; Analyse</div>
-      <span class="card-badge">PDF · images · pasted text</span>
-    </div>
-    <div class="card-body">
-      <label class="up-label">Source (publication, report name or URL)</label>
-      <input id="src-name" class="up-input" placeholder="e.g. The Economic Times, 6 Aug 2026 · ICEMA Q1 report · mint.com/article-url">
-
-      <label class="up-label">Attach files — newspaper PDFs, article clippings, scanned pages</label>
-      <div class="dropzone" id="dropzone">
-        <div class="dz-icon">📎</div>
-        <div class="dz-t">Drag &amp; drop files here</div>
-        <div class="dz-d">PDF or image (PNG / JPG). Or <button class="ubtn" id="btn-browse" style="padding:4px 12px;font-size:11px;margin-left:4px">browse files</button></div>
-      </div>
-      <input type="file" id="file-input" accept=".pdf,image/png,image/jpeg,image/jpg,image/webp" multiple style="display:none">
-      <div id="pending-files" style="margin-bottom:12px"></div>
-
-      <label class="up-label">Or paste article text</label>
-      <textarea id="doc-text" class="up-textarea" placeholder="Paste the full text of the news article, report excerpt or press release here..."></textarea>
-
-      <div style="display:flex;gap:10px;margin-top:13px;flex-wrap:wrap">
-        <button class="gen-btn" id="classify-btn"><i class="fa fa-bolt"></i> Analyse &amp; Generate Alert</button>
-        <button class="ubtn" id="clear-btn">Clear</button>
-      </div>
-      <div id="classify-result" style="margin-top:16px"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ ALERTS ══ -->
-<div class="section" id="sec-alerts">
-  <div class="sec-head">
-    <div class="sec-title">Strategic Alerts</div>
-    <div class="sec-sub">Every ingested document, classified by affected Independent Company, segment, sector, severity and recommended action.</div>
-  </div>
-  <div id="filterbar">
-    <span class="flabel">Severity</span>
-    <select class="fsel" id="filter-severity">
-      <option value="all">All</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
-    </select>
-    <div class="fdivider"></div>
-    <span class="flabel">IC / Segment / Sector</span>
-    <select class="fsel" id="filter-ic"><option value="all">All</option></select>
-    <div class="fdivider"></div>
-    <span class="flabel">Type</span>
-    <select class="fsel" id="filter-type"><option value="all">All</option></select>
-    <div class="fstat" style="margin-left:auto">Showing <strong id="alert-shown-count">0</strong> of <strong id="alert-total-count">0</strong></div>
-  </div>
-  <div style="padding-top:16px" id="alerts-list"></div>
-</div>
-
-<!-- ══ SWOT ══ -->
-<div class="section" id="sec-swot">
-  <div class="sec-head">
-    <div class="sec-title">SWOT Evolution</div>
-    <div class="sec-sub">Built automatically from ingested documents. Each alert is classified into a SWOT quadrant at the point of ingestion.</div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-chess-board"></i> Current SWOT Position</div></div>
-    <div class="card-body"><div class="swot-grid" id="swot-grid"></div></div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-clock-rotate-left"></i> Alert Volume Over Time</div></div>
-    <div class="card-body"><div class="ch h200"><canvas id="chartSwotTrend"></canvas></div></div>
-  </div>
-</div>
-
-<!-- ══ SEARCH ══ -->
-<div class="section" id="sec-search">
-  <div class="sec-head">
-    <div class="sec-title">Search Everything</div>
-    <div class="sec-sub">Across Independent Companies, reporting segments, sectors, risks and ingested alerts.</div>
-  </div>
-  <div class="gsearch-box">
-    <i class="fa fa-magnifying-glass gsearch-icon"></i>
-    <input class="gsearch-input" id="gsearch-input" placeholder="Search companies, segments, risks, alerts...">
-  </div>
-  <div id="gsearch-results" style="max-width:700px;margin:0 auto"></div>
-</div>
-
-<!-- ══ COPILOT ══ -->
-<div class="section" id="sec-copilot">
-  <div class="sec-head">
-    <div class="sec-title">AI Copilot</div>
-    <div class="sec-sub">Answers strictly from this platform's own data — the Annual Report extracts above plus alerts you've ingested. It will say so when something isn't in its context rather than guessing.</div>
-  </div>
-  <div class="ai-status-bar">
-    <div class="ai-dot"></div>
-    <span class="ai-status-text">Claude AI not connected</span>
-    <button class="ubtn btn-ai-config" style="margin-left:auto;padding:6px 14px;font-size:11px">Configure AI</button>
-  </div>
-  <div class="copilot-wrap">
-    <div class="cp-examples" id="cp-examples"></div>
-    <div class="cp-thread" id="cp-thread"></div>
-    <div class="cp-input-row">
-      <input class="cp-input" id="cp-input" placeholder="Ask about segments, ICs, strategy, risks or recent alerts...">
-      <button class="gen-btn" id="cp-send-btn"><i class="fa fa-paper-plane"></i></button>
-    </div>
-  </div>
-</div>
-
-<!-- ══ SOURCES ══ -->
-<div class="section" id="sec-verify">
-  <div class="sec-head">
-    <div class="sec-title">Source Verification</div>
-    <div class="sec-sub">Every pre-loaded data point on this platform traces to a page of L&amp;T's public Integrated Annual Report 2025-26.</div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-shield-halved"></i> Sourcing Policy</div></div>
-    <div class="card-body">
-      <div class="pat"><div class="pat-num">Pre-loaded data</div><div class="pat-body">Sourced exclusively from L&amp;T's public FY2025-26 Integrated Annual Report, with printed page numbers cited inline next to each figure.</div></div>
-      <div class="pat"><div class="pat-num">AI-generated content</div><div class="pat-body">Alerts, SWOT classifications and Copilot answers are produced by Claude from documents you upload. Classification quality depends on source quality — verify against the original before circulating internally.</div></div>
-      <div class="pat"><div class="pat-num">Not disclosed by L&amp;T</div><div class="pat-body">Independent Company level revenue and profit are not separately disclosed in the Annual Report; the platform shows the parent reporting segment instead and labels it as such. CMM-specific revenue is bundled within the Others segment.</div></div>
-      <div class="pat"><div class="pat-num">Deliberately excluded</div><div class="pat-body">Live competitor financials, market share estimates and NSE/BSE corporate calendars require paid data feeds not connected to this platform. They are omitted rather than estimated.</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-head"><div class="card-title"><i class="fa fa-book"></i> Primary Source Log</div></div>
-    <div class="card-body tbl-wrap">
-      <table class="oem-tbl">
-        <thead><tr><th>Source document / section</th><th>Used for</th><th>Pages</th><th>Link</th></tr></thead>
-        <tbody id="source-log-body"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<!-- AI CONFIG MODAL -->
-<div class="modal-overlay" id="ai-modal-overlay">
-  <div class="modal">
-    <h3>🤖 Connect Claude AI</h3>
-    <p>Enter your Anthropic API key. It is stored only in this browser and sent only to api.anthropic.com. It powers document classification and the AI Copilot.</p>
-    <input id="ai-key-input" type="password" placeholder="sk-ant-api03-..." class="up-input" style="margin-bottom:6px">
-    <div id="ai-key-status" style="font-size:11px;min-height:16px"></div>
-    <button class="gen-btn" id="ai-save-btn" style="width:100%;justify-content:center;margin-top:8px">💾 Save &amp; Connect</button>
-    <div style="text-align:center;font-size:10.5px;color:#94A3B8;margin-top:10px">No key? <a href="https://console.anthropic.com/api-keys" target="_blank" rel="noopener">Get one at console.anthropic.com →</a></div>
-    <button class="ubtn" id="ai-cancel-btn" style="width:100%;margin-top:8px;border:none;background:transparent;color:#94A3B8">Cancel</button>
-  </div>
-</div>
-
-<footer>
-  <div><strong>L&amp;T Strategic Intelligence Platform</strong> · Central Strategy Department · Data as reported in the Integrated Annual Report 2025-26 (FY ended 31 March 2026)</div>
-  <div>Internal use only · AI-assisted classification — verify before circulating · v3.0</div>
-</footer>
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<div id="print-area"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script type="module">
-  import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.149/pdf.min.mjs";
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.149/pdf.worker.min.mjs";
-  window.pdfjsLib = pdfjsLib;
-  window.dispatchEvent(new Event("pdfjs-ready"));
-</script>
 <script src="data.js"></script>
-<script src="ic_profiles.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

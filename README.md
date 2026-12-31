@@ -1,51 +1,55 @@
-# L&T Strategic Intelligence Platform
+# L&T Electronics & Data Centre Intelligence
 
-Group-wide strategic intelligence and alerting for L&T's Central Strategy Department.
+A strategy desk for L&T's electronics, semiconductor and data centre businesses
+(Vyoma.AI, LTN Compute, L&T Semiconductor Technologies, LTEPS), built so anyone
+on the team can use it. **Public sources only.** The site is public: never add
+confidential, internal or client information.
 
 **Live:** https://lnt-strategic-intel.web.app
 
-## Modules
+## Tabs
 
-| Tab | Contents |
+| Tab | What it does |
 |---|---|
-| **Executive Overview** | Group KPIs (order inflow, order book, revenue, PAT, EPS, RONW, gearing, cash flow), domestic vs international mix, storyboard, latest alerts |
-| **Group Financials** | Segment-wise revenue & PBIT table with growth and margin, four charts (segment revenue, segment PBIT, order book mix, order inflow mix), standalone Note 40 table, segment commentary |
-| **Independent Companies** | Full organogram; click any of the 23 ICs for a profile with its parent segment's revenue, PBIT, margin, order inflow and commentary |
-| **Strategy & Lakshya** | Lakshya 2026 final scorecard (SO-I to SO-V), Lakshya 2031 objectives and enablers, CY2026 macro outlook |
-| **Sector Intelligence** | CMM deep dive — structure, scope, business environment, achievements, initiatives, outlook, leadership position, Others segment chart |
-| **Risk Register** | Ten principal risks with descriptions and mitigations |
-| **ESG & Capitals** | Six-capital Value Creation Model inputs, carbon/water neutrality targets, emissions intensity, LTIFR |
-| **Document Intelligence** | Upload newspaper PDFs, article images or pasted text → Claude classifies affected ICs, segments, sectors, news type, severity, sentiment, SWOT quadrant, business impact and recommended action |
-| **Strategic Alerts** | Live Firestore feed filterable by severity, IC/segment/sector and news type |
-| **SWOT Evolution** | SWOT quadrants built automatically from ingested alerts, plus volume trend |
-| **Search** | Across ICs, segments, sectors, risks and alerts |
-| **AI Copilot** | Answers strictly from platform data; states when something is not in context |
-| **Sources** | Sourcing policy and primary source log |
+| Overview | Headline KPIs with sources, business map, latest news on our businesses, milestones, group context, top risks |
+| News & signals | Auto-refreshed public news tagged by theme, company, geography and tone; filters, pins, read marks, saved views, shareable links, CSV, printable brief, weekly volume chart |
+| My watchlist | Per-person companies, themes, places and keywords; unread alerts with a tab badge; copy a text digest |
+| Capacity | India data centre operators, live vs pipeline MW, with chart |
+| Deals | Deals, MoUs, acquisitions and partnerships |
+| Policy | Central and state schemes (ISM 2.0, ECMS, cloud tax holiday, state MoUs) |
+| Semis & electronics | LTSCT and LTEPS profiles; approved semiconductor projects in India |
+| Demand | Hyperscaler, AI and market signals |
+| Risks | Risk register with likelihood × impact heat map |
+| AI desk | Optional: tag pasted articles and ask questions answered from the dashboard data (your own Anthropic key, kept in your browser) |
+| Guide & sources | How to use it, how data flows, every source |
 
-## Data provenance
+Every tracker has search, filter, sort, **Add row**, edit, remove and CSV export.
 
-Every pre-loaded figure comes from L&T's public **Integrated Annual Report 2025-26** with the printed page number cited inline (68 citation links across the platform), each linking to [investors.larsentoubro.com](https://investors.larsentoubro.com/Annual-Reports-Archives.aspx).
+## People and data
 
-Not included, deliberately: live competitor financials, market-share estimates and NSE/BSE corporate calendars require paid data feeds that are not connected. They are omitted rather than estimated.
+- **No shared password.** Anyone with the link can open it. Each person types a
+  name to keep their own watchlist, saved views, pins and read marks in their browser.
+- **Sign in with Google (optional)** syncs your profile across devices and shares
+  your tracker edits with the team (Firestore `edc_tracker_edits`; profiles in
+  `edc_users/{uid}`). Without sign-in, edits stay on your device.
+- Security rules are in `firestore.rules` and deploy with the site.
 
-## Access
+## News feed
 
-| Field | Value |
-|---|---|
-| User ID | `lntstrategy` |
-| Password | `Lnt@2026` |
-| Session | 30 days |
-
-Open **Document Intelligence → Configure AI** and paste an Anthropic API key (stored only in your browser) to enable classification and the Copilot.
+`.github/workflows/deploy.yml` runs on every push to `main` and at 07:00 and
+19:00 IST. It runs the Google News searches in `config/feeds.json`, tags results
+with the keyword rules in `config/taxonomy.json` (`scripts/fetch_news.py`,
+standard library only), keeps a rolling 60-day archive in `news.json`, and
+deploys to Firebase Hosting. To follow a new company or topic, edit those two
+JSON files on GitHub; the next run picks them up.
 
 ## Files
 
-- `index.html` — shell and markup
-- `styles.css` — design system
-- `data.js` — all Annual Report extracts (single source of truth)
-- `app.js` — rendering, interactions, Claude API, Firestore
-- `login.html` — auth
+- `index.html`, `styles.css`, `app.js` — the app (no build step)
+- `data.js` — curated seed data with a source for every figure
+- `config/` — news searches and tagging rules
+- `scripts/fetch_news.py` — news fetcher and tagger
+- `firestore.rules` — Firestore security rules
 
-## Architecture
-
-Static HTML/CSS/JS, no build step. Firebase Hosting site `lnt-strategic-intel`; Firestore collection `intel_alerts`. Deploys via GitHub Actions on push to `main`.
+The previous Central Strategy version is kept on the branch
+`backup/pre-edc-redesign-2026-12-31`.

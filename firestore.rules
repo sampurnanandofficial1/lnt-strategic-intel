@@ -1,0 +1,25 @@
+rules_version = '2';
+// Security rules for the L&T Electronics & Data Centre Intelligence dashboard.
+// - edc_users/{uid}: each signed-in person can read and write only their own profile.
+// - edc_tracker_edits: anyone can read shared tracker edits (the site is public and
+//   holds public information only); only signed-in people can write them.
+// - Everything else is closed, including the old intel_alerts collection.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /edc_users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /edc_tracker_edits/{id} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null
+        && (request.method == 'delete'
+            || (request.resource.data._tracker is string
+                && request.resource.data._row is string
+                && request.resource.data.data is map
+                && request.resource.data.size() <= 8));
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

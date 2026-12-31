@@ -1,9 +1,15 @@
-name: Deploy L&T Strategic Intelligence Platform
+name: Deploy L&T Electronics & Data Centre Intelligence
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "30 1,13 * * *"   # 07:00 and 19:00 IST: refresh the news feed
   workflow_dispatch:
+
+concurrency:
+  group: firebase-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -11,30 +17,42 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check data.js
+          python3 -c "import json;json.load(open('config/taxonomy.json'));json.load(open('config/feeds.json'))"
+
+      - name: Keep the previous news archive
+        run: curl -sf https://lnt-strategic-intel.web.app/news.json -o news.json || echo "No previous feed, starting fresh."
+
+      - name: Refresh news feed
+        continue-on-error: true
+        run: python3 scripts/fetch_news.py
+
       - name: Install Firebase CLI
         run: npm install -g firebase-tools
 
       - name: Write service account key
         run: echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' > /tmp/sa.json
 
-      - name: Ensure hosting site exists
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
-        run: |
-          firebase hosting:sites:create lnt-strategic-intel --project lntcmmb-intelligence1 || echo "Site already exists, continuing."
-
       - name: Apply hosting target
         env:
           GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
-        run: |
-          firebase target:apply hosting lnt-strategic-intel lnt-strategic-intel --project lntcmmb-intelligence1
+        run: firebase target:apply hosting lnt-strategic-intel lnt-strategic-intel --project lntcmmb-intelligence1
 
       - name: Deploy to Firebase Hosting
         env:
           GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
-        run: |
-          firebase deploy --only hosting:lnt-strategic-intel --project lntcmmb-intelligence1 --non-interactive
+        run: firebase deploy --only hosting:lnt-strategic-intel --project lntcmmb-intelligence1 --non-interactive
 
-      - name: Deployment complete
-        run: |
-          echo "✅ Deployed: https://lnt-strategic-intel.web.app"
+      - name: Deploy Firestore security rules
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: /tmp/sa.json
+        run: firebase deploy --only firestore:rules --project lntcmmb-intelligence1 --non-interactive
+
+      - name: Clean up key
+        if: always()
+        run: rm -f /tmp/sa.json

@@ -1,0 +1,58 @@
+{
+  "_note": "Shared by the news fetcher (scripts/fetch_news.py) and the dashboard. Edit keywords here to change how news is tagged. Matching is case-insensitive on whole words or phrases.",
+  "themes": {
+    "Data centres": ["data centre", "data center", "datacentre", "datacenter", "colocation", "hyperscale", "MW campus", "IT load", "data centres", "data centers"],
+    "AI compute & GPUs": ["GPU", "GPUs", "AI factory", "NVIDIA", "B300", "B200", "H100", "H200", "Blackwell", "Vera Rubin", "GPU-as-a-Service", "AI cloud", "neocloud", "IndiaAI"],
+    "Cloud": ["cloud", "sovereign cloud", "AWS", "Azure", "Google Cloud", "cloud region"],
+    "Semiconductors": ["semiconductor", "semiconductors", "chip", "chips", "fab", "foundry", "OSAT", "ATMP", "wafer", "silicon carbide", "SiC", "GaN", "fabless", "ISM", "Semicon India"],
+    "Electronics manufacturing": ["electronics manufacturing", "EMS", "PCB", "ECMS", "component manufacturing", "power electronics", "industrial electronics", "defence electronics", "strategic electronics"],
+    "EV & BESS": ["traction motor", "EV", "electric vehicle", "BESS", "battery energy storage", "e-powertrain", "ADAS", "inverter"],
+    "Power & cooling": ["power purchase", "PPA", "substation", "grid", "liquid cooling", "cooling", "renewable", "green energy", "MVA", "transmission"],
+    "Policy & incentives": ["policy", "PLI", "incentive", "subsidy", "budget", "cabinet", "MeitY", "tax holiday", "scheme", "regulation", "data protection", "DPDP"],
+    "Deals & partnerships": ["MoU", "partnership", "partners", "acquire", "acquisition", "stake", "joint venture", "JV", "order", "contract", "agreement", "invest", "investment"],
+    "Results & financials": ["Q1", "Q2", "Q3", "Q4", "quarterly", "results", "net profit", "revenue", "EBITDA", "earnings", "guidance", "order book", "order inflow"]
+  },
+  "companies": {
+    "L&T": ["L&T", "Larsen", "Larsen & Toubro", "Larsen and Toubro"],
+    "Vyoma.AI": ["Vyoma", "Cloudfiniti", "LTN Compute"],
+    "LTSCT": ["L&T Semiconductor", "LTSCT"],
+    "LTEPS": ["LTEPS", "L&T Electronic Products"],
+    "E2E Networks": ["E2E Networks"],
+    "AdaniConneX": ["AdaniConneX", "Adani ConneX"],
+    "Reliance": ["Reliance Jio", "Reliance Industries", "Jamnagar"],
+    "Yotta": ["Yotta"],
+    "CtrlS": ["CtrlS"],
+    "NTT": ["NTT"],
+    "STT GDC": ["STT GDC", "ST Telemedia"],
+    "Sify": ["Sify"],
+    "Nxtra (Airtel)": ["Nxtra"],
+    "Equinix": ["Equinix"],
+    "Tata Electronics": ["Tata Electronics", "Tata Semiconductor"],
+    "Micron": ["Micron"],
+    "CG Semi": ["CG Semi", "CG Power"],
+    "Kaynes": ["Kaynes"],
+    "Dixon": ["Dixon Technologies"],
+    "Foxconn / HCL": ["Foxconn", "HCL-Foxconn"],
+    "NVIDIA": ["NVIDIA", "Nvidia"],
+    "Together AI": ["Together AI"],
+    "Google": ["Google"],
+    "Microsoft": ["Microsoft"],
+    "Amazon / AWS": ["Amazon", "AWS"],
+    "TCS": ["TCS", "Tata Consultancy"],
+    "BEL": ["Bharat Electronics", "BEL"]
+  },
+  "geographies": {
+    "Tamil Nadu / Chennai": ["Chennai", "Tamil Nadu", "Kanchipuram", "Sriperumbudur", "Coimbatore", "Hosur"],
+    "Maharashtra / Mumbai": ["Mumbai", "Navi Mumbai", "Mahape", "Panvel", "Maharashtra", "Pune"],
+    "Gujarat": ["Gujarat", "Dholera", "Sanand", "GIFT City", "Surat"],
+    "Andhra / Telangana": ["Visakhapatnam", "Vizag", "Andhra", "Hyderabad", "Telangana"],
+    "Karnataka / Bengaluru": ["Bengaluru", "Bangalore", "Karnataka"],
+    "NCR / UP": ["Noida", "Greater Noida", "Jewar", "Delhi", "Uttar Pradesh", "Gurugram"],
+    "East India": ["Odisha", "Bhubaneswar", "Assam", "Kolkata", "West Bengal"],
+    "International": ["US", "USA", "United States", "China", "Taiwan", "Japan", "Singapore", "Middle East", "UAE", "Saudi", "Europe"]
+  },
+  "severity_words": {
+    "High": ["ban", "export control", "penalty", "outage", "fire", "delay", "cancel", "probe", "downgrade", "shortage", "loss"],
+    "Positive": ["wins", "secures", "bags", "launches", "inaugurates", "approves", "commissions", "record"]
+  }
+}
